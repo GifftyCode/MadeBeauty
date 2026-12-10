@@ -15,7 +15,7 @@ const swatches = [
 
 export default function Home() {
   return (
-    <main>
+    <>
       <section className="bg-espresso-900 py-24 text-center">
         <Logo tone="light" layout="stacked" />
       </section>
@@ -49,6 +49,6 @@ export default function Home() {
           </div>
         </Container>
       </section>
-    </main>
+    </>
   );
 }
