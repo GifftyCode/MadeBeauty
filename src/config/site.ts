@@ -12,6 +12,8 @@ export const siteConfig = {
     { label: "0808 567 5797", href: "tel:+2348085675797" },
     { label: "0813 217 9508", href: "tel:+2348132179508" },
   ],
+  // PLACEHOLDER: confirm this number is on WhatsApp
+  whatsapp: "https://wa.me/2348085675797",
   email: "hello@madebeautyspa.com", // PLACEHOLDER
   address: "Lagos, Nigeria", // PLACEHOLDER
   hours: "Mon – Sat, 9:00 AM – 7:00 PM", // PLACEHOLDER
