@@ -29,7 +29,7 @@ export function MobileMenu() {
         onClick={() => dialogRef.current?.showModal()}
         aria-label="Open menu"
         aria-haspopup="dialog"
-        className="grid size-11 place-items-center rounded-full border border-ivory/25 text-ivory"
+        className="grid size-11 place-items-center rounded-full border border-line text-espresso-900"
       >
         <MenuIcon width="20" height="20" />
       </button>
@@ -38,29 +38,29 @@ export function MobileMenu() {
         ref={dialogRef}
         aria-label="Site menu"
         onClick={(event) => event.target === event.currentTarget && close()}
-        className="drawer m-0 ml-auto h-dvh max-h-dvh w-[min(24rem,100%)] bg-espresso-900 text-ivory backdrop:bg-espresso-950/60 backdrop:backdrop-blur-sm"
+        className="drawer m-0 ml-auto h-dvh max-h-dvh w-[min(24rem,100%)] bg-ivory text-espresso-900 backdrop:bg-espresso-950/60 backdrop:backdrop-blur-sm"
       >
         <div className="flex min-h-full flex-col px-7 py-6">
           <div className="flex items-center justify-between">
-            <Logo tone="light" />
+            <Logo />
             <button
               type="button"
               onClick={close}
               aria-label="Close menu"
-              className="grid size-11 place-items-center rounded-full border border-ivory/25"
+              className="grid size-11 place-items-center rounded-full border border-line"
             >
               <CloseIcon width="20" height="20" />
             </button>
           </div>
 
           <nav aria-label="Mobile" className="mt-8">
-            <ul className="divide-y divide-ivory/10">
+            <ul className="divide-y divide-line">
               {allNavLinks.map((link) => (
                 <li key={link.href}>
                   <NavLinkItem
                     href={link.href}
                     onClick={close}
-                    className="block py-4 font-display text-3xl aria-[current=page]:text-champagne"
+                    className="block py-4 font-display text-3xl aria-[current=page]:text-clay-700"
                   >
                     {link.label}
                   </NavLinkItem>
@@ -73,12 +73,12 @@ export function MobileMenu() {
             <ButtonLink
               href={bookingHref}
               onClick={close}
-              variant="light"
+              variant="dark"
               className="w-full"
             >
               Book an appointment
             </ButtonLink>
-            <ul className="space-y-2 text-sm text-blush/80">
+            <ul className="space-y-2 text-sm text-muted">
               {siteConfig.phones.map((phone) => (
                 <li key={phone.href}>
                   <a href={phone.href} className="flex items-center gap-3">
@@ -88,7 +88,7 @@ export function MobileMenu() {
                 </li>
               ))}
             </ul>
-            <SocialLinks itemClassName="border border-ivory/25" />
+            <SocialLinks itemClassName="border border-line" />
           </div>
         </div>
       </dialog>

@@ -14,7 +14,7 @@ type Variant = keyof typeof variants;
 
 function buttonClasses(variant: Variant, className?: string) {
   return cn(
-    "group relative isolate overflow-hidden inline-flex min-h-12 items-center justify-center gap-3 px-7 text-xs font-semibold tracking-[0.18em] uppercase transition-[color,background-color,translate] duration-300 hover:-translate-y-0.5 after:absolute after:inset-y-0 after:-left-1/2 after:-z-10 after:w-1/3 after:-skew-x-12 after:bg-white/20 after:opacity-0 after:transition-[left,opacity] after:duration-700 hover:after:left-[120%] hover:after:opacity-100",
+    "group inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-7 text-sm font-medium transition-colors duration-300",
     variants[variant],
     className,
   );
