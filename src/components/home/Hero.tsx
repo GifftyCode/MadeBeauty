@@ -1,14 +1,14 @@
-import { LogoMark } from "@/components/brand/LogoMark";
+import Image from "next/image";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { bookingHref } from "@/config/navigation";
-import { Botanical } from "./Botanical";
-import { HeroShowcase } from "./HeroShowcase";
+import { siteConfig } from "@/config/site";
 
-/** One headline line that slides up from behind a mask. */
+/** One headline line that rises from behind a mask. */
 function Line({ delay, children }: { delay: number; children: React.ReactNode }) {
   return (
-    <span className="block overflow-hidden pb-[0.08em]">
+    <span className="block overflow-hidden pb-[0.1em]">
       <span className="line-in block" style={{ animationDelay: `${delay}ms` }}>
         {children}
       </span>
@@ -16,75 +16,116 @@ function Line({ delay, children }: { delay: number; children: React.ReactNode })
   );
 }
 
-const highlights = ["Private treatment rooms", "Skin analysis", "Tailored plans"];
+function Delayed({
+  delay,
+  className,
+  children,
+}: {
+  delay: number;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={`fade-up ${className ?? ""}`}
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+}
 
 export function Hero() {
+  const [phone] = siteConfig.phones;
+
   return (
-    <section className="hero-glow relative overflow-hidden text-ivory">
-      <Botanical className="absolute -bottom-10 -left-16 h-[85%] text-clay-500/15 lg:text-clay-500/35" />
-      <Botanical className="absolute -top-24 -right-24 hidden h-[70%] rotate-180 text-clay-500/25 lg:block" />
+    <section className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col overflow-hidden bg-espresso-950 text-ivory xl:min-h-[max(40rem,calc(100svh-8.5rem))]">
+      {/* Portrait: above the text on phones, right-weighted on desktop */}
+      <div className="absolute inset-x-0 top-0 -z-10 h-[54svh] overflow-hidden lg:inset-y-0 lg:left-[30%] lg:h-auto">
+        <div className="hero-parallax absolute inset-0">
+          <Image
+            src="/images/hero/radiance.jpg"
+            alt="Portrait of a woman with luminous deep brown skin against a warm bronze backdrop"
+            fill
+            sizes="(min-width: 64rem) 75vw, 190vw"
+            loading="eager"
+            fetchPriority="high"
+            className="slow-zoom object-cover object-[50%_20%]"
+          />
+        </div>
+        <div className="hero-scrim absolute inset-0" />
+      </div>
 
-      <Container className="relative grid items-center gap-16 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-20">
-        <div className="text-center lg:text-left">
-          <p
-            className="fade-up inline-flex items-center gap-3 text-xs font-semibold tracking-[0.3em] text-champagne uppercase"
-            style={{ animationDelay: "100ms" }}
-          >
-            <LogoMark className="h-4 w-auto" />
-            Spa • Skin Clinic • Wellness
-          </p>
+      <Container className="flex flex-1 flex-col justify-end pt-[38svh] pb-14 lg:justify-center lg:py-12">
+        <div className="max-w-2xl">
+          <Delayed delay={200}>
+            <p className="flex items-center gap-4 text-[0.65rem] font-medium tracking-[0.22em] text-champagne uppercase sm:text-[0.7rem] sm:tracking-[0.42em]">
+              <span aria-hidden="true" className="rule-in h-px w-8 shrink-0 bg-champagne sm:w-14" />
+              {siteConfig.tagline}
+            </p>
+          </Delayed>
 
-          <h1 className="mt-7 text-[3.25rem] leading-[0.98] font-medium sm:text-7xl xl:text-[5.75rem]">
-            <Line delay={200}>Reveal the glow</Line>
-            <Line delay={350}>
-              that is <em className="shimmer">already</em>
-            </Line>
+          <h1 className="mt-6 text-[clamp(3.25rem,min(11vw,13svh),7.5rem)] leading-[0.92] font-medium tracking-[-0.015em]">
+            <Line delay={350}>The art of</Line>
             <Line delay={500}>
-              <em className="shimmer">yours.</em>
+              <em className="font-medium text-champagne">quiet</em> radiance.
             </Line>
           </h1>
 
-          <p
-            className="fade-up mx-auto mt-7 max-w-lg text-base leading-8 text-blush/80 lg:mx-0"
-            style={{ animationDelay: "750ms" }}
-          >
-            Restorative massage, expert facials, body contouring and smile
-            brightening, delivered with patient hands in a calm and private
-            setting.
-          </p>
+          <Delayed delay={850}>
+            <p className="mt-6 max-w-md text-base leading-8 font-light text-blush/85">
+              Considered skin therapy and restorative spa rituals, performed
+              slowly and privately, for results that look like you at your very
+              best.
+            </p>
+          </Delayed>
 
-          <div
-            className="fade-up mt-10 flex flex-wrap justify-center gap-4 lg:justify-start"
-            style={{ animationDelay: "900ms" }}
-          >
-            <ButtonLink href={bookingHref} variant="light">
-              Book an appointment
+          <Delayed delay={1050} className="mt-9 flex flex-wrap items-center gap-x-10 gap-y-5">
+            <ButtonLink href={bookingHref} variant="light" className="min-h-14 px-9">
+              Reserve your visit
             </ButtonLink>
-            <ButtonLink
+            <Link
               href="/services"
-              className="border border-champagne/50 bg-transparent hover:bg-ivory/10"
+              className="link-underline pb-2 text-xs font-semibold tracking-[0.24em] uppercase"
             >
-              Explore treatments
-            </ButtonLink>
-          </div>
-
-          <ul
-            className="fade-up mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3 border-t border-ivory/10 pt-7 text-sm text-blush/70 lg:justify-start"
-            style={{ animationDelay: "1050ms" }}
-          >
-            {highlights.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span aria-hidden="true" className="text-champagne">
-                  ✦
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
+              Discover treatments
+            </Link>
+          </Delayed>
         </div>
-
-        <HeroShowcase />
       </Container>
+
+      <Delayed delay={1300} className="hidden border-t border-ivory/15 md:block">
+        <Container className="flex items-center justify-between py-6">
+          <dl className="flex divide-x divide-ivory/15 [&>div]:px-10 [&>div:first-child]:pl-0">
+            {[
+              { term: "Opening hours", detail: siteConfig.hours },
+              {
+                term: "Reservations",
+                detail: (
+                  <a href={phone.href} className="hover:text-champagne">
+                    {phone.label}
+                  </a>
+                ),
+              },
+              { term: "Find us", detail: siteConfig.address },
+            ].map(({ term, detail }) => (
+              <div key={term}>
+                <dt className="text-[0.65rem] tracking-[0.3em] text-champagne/80 uppercase">
+                  {term}
+                </dt>
+                <dd className="mt-2 font-display text-xl">{detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <p
+            aria-hidden="true"
+            className="hidden items-center gap-4 text-[0.65rem] tracking-[0.35em] uppercase lg:flex"
+          >
+            Scroll
+            <span className="scroll-cue block h-10 w-px bg-champagne" />
+          </p>
+        </Container>
+      </Delayed>
     </section>
   );
 }
