@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
+import "./motion.css";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
