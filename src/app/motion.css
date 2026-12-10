@@ -1,51 +1,11 @@
 /* Shared animation styles. Reduced-motion rules live in globals.css. */
 
-.line-in {
-  animation: line-in 1.1s cubic-bezier(0.19, 1, 0.22, 1) both;
-}
-
 .fade-up {
   animation: fade-up 0.9s ease-out both;
 }
 
-.rule-in {
-  animation: rule-in 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.3s both;
-}
-
-.slow-zoom {
-  animation: slow-zoom 14s cubic-bezier(0.2, 0.6, 0.2, 1) both;
-}
-
-/* Warm fades that blend the portrait into the espresso background. */
-.hero-scrim {
-  background: linear-gradient(
-    to top,
-    var(--color-espresso-950),
-    rgb(23 11 5 / 0.65) 18%,
-    transparent 45%
-  );
-}
-
-@media (width >= 64rem) {
-  .hero-scrim {
-    background:
-      linear-gradient(
-        to right,
-        var(--color-espresso-950),
-        rgb(23 11 5 / 0.55) 22%,
-        transparent 48%
-      ),
-      linear-gradient(to top, rgb(23 11 5 / 0.75), transparent 28%);
-  }
-}
-
-/* The portrait drifts more slowly than the page, where supported. */
-@supports (animation-timeline: view()) {
-  .hero-parallax {
-    animation: parallax linear both;
-    animation-timeline: view();
-    animation-range: exit 0% exit 100%;
-  }
+.settle {
+  animation: settle 2.4s ease-out both;
 }
 
 .link-underline {
@@ -58,11 +18,6 @@
 
 .link-underline:hover {
   background-size: 35% 1px;
-  color: var(--color-champagne);
-}
-
-.scroll-cue {
-  animation: scroll-cue 2.4s ease-in-out infinite;
 }
 
 .marquee-track {
@@ -88,12 +43,6 @@
   }
 }
 
-@keyframes line-in {
-  from {
-    translate: 0 110%;
-  }
-}
-
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -101,39 +50,10 @@
   }
 }
 
-@keyframes rule-in {
+@keyframes settle {
   from {
-    width: 0;
-  }
-}
-
-@keyframes slow-zoom {
-  from {
-    scale: 1.14;
-  }
-}
-
-@keyframes parallax {
-  to {
-    translate: 0 18%;
-  }
-}
-
-@keyframes scroll-cue {
-  0% {
-    scale: 1 0;
-    transform-origin: top;
-  }
-  50% {
-    scale: 1 1;
-    transform-origin: top;
-  }
-  51% {
-    transform-origin: bottom;
-  }
-  100% {
-    scale: 1 0;
-    transform-origin: bottom;
+    opacity: 0;
+    scale: 1.04;
   }
 }
 
