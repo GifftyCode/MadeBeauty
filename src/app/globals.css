@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* MadeBeauty design tokens: warm espresso, clay, blush and ivory. */
+@theme {
+  --color-espresso-950: #170b05;
+  --color-espresso-900: #22110a;
+  --color-espresso-700: #4a2f22;
+
+  --color-clay-300: #d9b49a;
+  --color-clay-500: #b98768; /* decorative accents */
+  --color-clay-700: #8f5f45; /* buttons and text on light (WCAG AA) */
+  --color-clay-800: #744a35;
+
+  --color-champagne: #e3c39d;
+  --color-blush: #f4e4da;
+  --color-cream: #f8f3ef;
+  --color-ivory: #fdfbf9;
+
+  --color-ink: #140d0a;
+  --color-muted: #6b5c54;
+  --color-line: #eaded6;
+
+  --shadow-soft: 0 24px 60px -30px rgb(34 17 10 / 0.35);
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay-500);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-clay-300);
+    color: var(--color-espresso-950);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
