@@ -14,3 +14,7 @@ testimonials or treatment results.
 | `public/images/hero/body-oils.jpg` | https://unsplash.com/photos/4YxG1l8GZZM |
 | `public/images/hero/skincare.jpg` | https://unsplash.com/photos/WrZutKjrI2U |
 | `public/images/about/face-mask.jpg` | https://unsplash.com/photos/TLLro7iVLtk |
+| `public/images/services/body-contouring.jpg` | https://unsplash.com/photos/FIkfmwPTKqM |
+| `public/images/services/skin-correction.jpg` | https://unsplash.com/photos/_sYJQjqopus |
+| `public/images/services/teeth-whitening.jpg` | https://unsplash.com/photos/DrVJk1EaPSc |
+| `public/images/services/wellness.jpg` | https://unsplash.com/photos/lZifbvzxeVE |
