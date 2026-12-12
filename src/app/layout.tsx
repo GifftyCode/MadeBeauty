@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Onest } from "next/font/google";
+import { Cormorant_Garamond, Courgette, Onest } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { siteConfig } from "@/config/site";
@@ -11,6 +11,13 @@ const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   style: ["normal", "italic"],
+});
+
+// Used only for the hero headline.
+const courgette = Courgette({
+  variable: "--font-courgette",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 const onest = Onest({
@@ -35,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${cormorant.variable} ${onest.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${courgette.variable} ${onest.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a

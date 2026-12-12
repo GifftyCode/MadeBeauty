@@ -1,48 +1,240 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { bookingHref } from "@/config/navigation";
+import { useState } from "react";
+import { cn } from "@/lib/cn";
+import { BrushStrokes, Leaves, Waves } from "./HeroDecor";
+
+const slides = [
+  {
+    lead: "Spa &",
+    accent: "Massage",
+    text: "Slow, skilled hands and warm oils to ease tired muscles and quiet a busy mind.",
+    image: "/images/hero/massage.jpg",
+    alt: "Therapist giving a relaxing back massage to a client with her eyes closed",
+    focus: "object-[50%_60%] sepia-[.2] saturate-[.85]",
+  },
+  {
+    lead: "Skin &",
+    accent: "Facials",
+    text: "Cleansing, brightening and acne care, planned after a proper look at your skin.",
+    image: "/images/hero/facial.jpg",
+    alt: "Client resting with a white headband during a facial treatment",
+    focus: "object-[65%_50%]",
+  },
+  {
+    lead: "Glow &",
+    accent: "Wellness",
+    text: "Body treatments, IV drips and self-care rituals to help you feel like yourself again.",
+    image: "/images/hero/spa-robe.jpg",
+    alt: "Smiling woman in a white robe and towel enjoying a cup of coffee",
+    focus: "object-[50%_25%]",
+  },
+];
+
+const cards = [
+  {
+    title: "Body oils",
+    image: "/images/hero/body-oils.jpg",
+    href: "/shop",
+  },
+  {
+    title: "Skincare",
+    image: "/images/hero/skincare.jpg",
+    href: "/shop",
+  },
+];
+
+/** Organic photo outline, expressed in 0–1 units so it scales with the box. */
+const blob =
+  "M.08.52C.02.34.1.1.27.08S.45.2.6.14.88.02.95.2 .94.5.97.68.9.97.7.94.48.8.32.88.04.9.05.76.11.62.08.52Z";
+
+const pad = (value: number) => String(value).padStart(2, "0");
 
 export function Hero() {
-  return (
-    <section className="bg-ivory">
-      <Container className="relative z-10 grid gap-8 pt-10 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-20 lg:pt-12">
-        <h1 className="fade-up text-[clamp(3rem,6.4vw,5.75rem)] leading-[1.02] font-medium text-espresso-900">
-          Feel at home in your own skin.
-        </h1>
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const slide = slides[active];
+  const halted = paused || hovered || focused;
 
-        <div className="fade-up lg:pb-2" style={{ animationDelay: "200ms" }}>
-          <p className="max-w-md text-lg leading-8 text-muted">
-            Facials, massage, body treatments and teeth whitening, with people
-            who take the time to understand what you need.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <ButtonLink href={bookingHref} variant="dark">
-              Book a visit
-            </ButtonLink>
-            <Link
-              href="/services"
-              className="link-underline pb-1 text-sm font-medium text-espresso-900"
+  const step = (by: number) =>
+    setActive((current) => (current + by + slides.length) % slides.length);
+
+  return (
+    <section
+      aria-roledescription="carousel"
+      aria-label="Our treatments"
+      onFocus={() => setFocused(true)}
+      onBlur={(event) =>
+        !event.currentTarget.contains(event.relatedTarget) && setFocused(false)
+      }
+      className="relative isolate overflow-hidden bg-white"
+    >
+      <Waves />
+
+      <svg aria-hidden="true" className="absolute size-0">
+        <clipPath id="hero-blob" clipPathUnits="objectBoundingBox">
+          <path d={blob} />
+        </clipPath>
+      </svg>
+
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:min-h-[max(34rem,calc(100svh-13rem))] lg:grid-cols-[auto_1.25fr_1fr] lg:content-center lg:gap-y-0">
+        {/* Slide numbers */}
+        <div className="order-4 flex items-center justify-center gap-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:flex-col lg:self-center">
+          {slides.map((item, index) => (
+            <button
+              key={item.accent}
+              type="button"
+              onClick={() => setActive(index)}
+              aria-label={`Show ${item.lead} ${item.accent}`}
+              aria-current={index === active}
+              className="flex flex-col items-center gap-2 text-base text-muted/60 transition-all hover:text-ink aria-[current=true]:text-2xl aria-[current=true]:text-ink"
             >
-              See our treatments
-            </Link>
+              {pad(index + 1)}
+              <span className="block h-0.5 w-8 overflow-hidden bg-line">
+                {index === active && (
+                  <span
+                    onAnimationEnd={() => step(1)}
+                    style={{ animationPlayState: halted ? "paused" : "running" }}
+                    className="block h-full origin-left bg-clay-700 motion-safe:animate-[progress_6s_linear_forwards]"
+                  />
+                )}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {/* Photograph */}
+        <div
+          onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+          className="relative order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+        >
+          <div className="relative mx-auto aspect-[5/4] w-full max-w-2xl">
+            <div className="float absolute inset-0">
+              <BrushStrokes />
+            </div>
+            <Leaves className="absolute -top-8 left-0 h-36 -rotate-12 text-clay-500/60" />
+            <Leaves className="absolute right-2 -bottom-10 h-40 rotate-[28deg] text-clay-700/50" />
+
+            <div className="blob-in absolute inset-[4%] [clip-path:url(#hero-blob)]">
+              {slides.map((item, index) => (
+                <Image
+                  key={item.image}
+                  src={item.image}
+                  alt={item.alt}
+                  aria-hidden={index !== active}
+                  fill
+                  sizes="(min-width: 64rem) 42rem, 100vw"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  className={cn(
+                    "object-cover transition-[opacity,scale] duration-1000 ease-out",
+                    item.focus,
+                    index === active
+                      ? "scale-100 opacity-100"
+                      : "scale-110 opacity-0",
+                  )}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-4 flex justify-center gap-2 lg:justify-start">
+            {[
+              { label: "Previous slide", icon: "←", run: () => step(-1) },
+              {
+                label: paused ? "Play slideshow" : "Pause slideshow",
+                icon: paused ? "▶" : "❚❚",
+                run: () => setPaused((value) => !value),
+              },
+              { label: "Next slide", icon: "→", run: () => step(1) },
+            ].map((control) => (
+              <button
+                key={control.icon === "←" || control.icon === "→" ? control.icon : "play"}
+                type="button"
+                onClick={control.run}
+                aria-label={control.label}
+                className="grid size-9 place-items-center rounded-md bg-clay-700 text-xs text-ivory transition-colors hover:bg-espresso-900"
+              >
+                <span aria-hidden="true">{control.icon}</span>
+              </button>
+            ))}
           </div>
         </div>
-      </Container>
 
-      {/* The photo's pale wall melts into the page above it. */}
-      <div className="relative -mt-14 h-[clamp(18rem,44svh,40rem)] overflow-hidden lg:-mt-16 lg:h-[clamp(22rem,56svh,40rem)]">
-        <Image
-          src="/images/hero/natural.jpg"
-          alt="Woman with a warm smile relaxing in a bright, sunlit bathroom"
-          fill
-          sizes="(min-width: 64rem) 100vw, 220vw"
-          loading="eager"
-          fetchPriority="high"
-          className="settle object-cover object-[50%_100%]"
-        />
-        <div className="absolute inset-x-0 top-0 h-1/3 bg-linear-to-b from-ivory to-transparent" />
+        {/* Words */}
+        <div className="order-1 text-center lg:col-start-3 lg:row-start-1 lg:self-end lg:text-right">
+          <div key={slide.accent} className="slide-in">
+            <h1 className="font-script text-[clamp(2.75rem,4.6vw,4.25rem)] leading-tight text-espresso-900">
+              {slide.lead}{" "}
+              <span className="inline-block bg-clay-700 px-4 pb-1 text-ivory">
+                {slide.accent}
+              </span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-sm leading-8 text-muted lg:mr-0">
+              {slide.text}
+            </p>
+          </div>
+        </div>
+
+        {/* Search and shop links */}
+        <div className="order-3 text-center lg:col-start-3 lg:row-start-2 lg:self-start lg:text-right">
+          <form
+            action="/services"
+            role="search"
+            className="inline-flex w-full lg:mt-8 max-w-xs items-center rounded-full bg-clay-700 p-1.5 shadow-soft"
+          >
+            <label htmlFor="hero-search" className="sr-only">
+              Search treatments
+            </label>
+            <input
+              id="hero-search"
+              type="search"
+              name="q"
+              placeholder="Search treatments..."
+              className="min-w-0 flex-1 bg-transparent px-4 text-sm text-ivory placeholder:text-ivory/85"
+            />
+            <button
+              type="submit"
+              aria-label="Search"
+              className="grid size-9 place-items-center rounded-full bg-ivory text-clay-800 transition-transform hover:translate-x-0.5"
+            >
+              <span aria-hidden="true">›</span>
+            </button>
+          </form>
+
+          <ul className="mt-8 flex flex-wrap justify-center gap-6 lg:mt-10 lg:justify-end">
+            {cards.map((card, index) => (
+              <li
+                key={card.title}
+                className="fade-up"
+                style={{ animationDelay: `${400 + index * 150}ms` }}
+              >
+                <Link href={card.href} className="group flex items-center gap-3">
+                  <span className="relative block size-20 overflow-hidden rounded-xl border-4 border-white shadow-soft">
+                    <Image
+                      src={card.image}
+                      alt=""
+                      fill
+                      sizes="5rem"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                  </span>
+                  <span className="text-left text-sm">
+                    <span className="block font-medium text-ink">
+                      {card.title}
+                    </span>
+                    <span className="text-clay-700">Shop now →</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

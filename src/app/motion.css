@@ -4,20 +4,16 @@
   animation: fade-up 0.9s ease-out both;
 }
 
-.settle {
-  animation: settle 2.4s ease-out both;
+.slide-in {
+  animation: slide-in 0.7s ease-out both;
 }
 
-.link-underline {
-  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px
-    no-repeat;
-  transition:
-    background-size 0.4s ease,
-    color 0.3s ease;
+.blob-in {
+  animation: blob-in 1.2s cubic-bezier(0.19, 1, 0.22, 1) both;
 }
 
-.link-underline:hover {
-  background-size: 35% 1px;
+.float {
+  animation: float 7s ease-in-out infinite;
 }
 
 .marquee-track {
@@ -50,25 +46,34 @@
   }
 }
 
-@keyframes settle {
+@keyframes slide-in {
   from {
     opacity: 0;
-    scale: 1.04;
+    translate: 2rem 0;
+  }
+}
+
+@keyframes blob-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -0.6rem;
+  }
+}
+
+@keyframes progress {
+  from {
+    scale: 0 1;
   }
 }
 
 @keyframes marquee {
   to {
     translate: -50% 0;
-  }
-}
-
-.sway {
-  animation: sway 14s ease-in-out infinite;
-}
-
-@keyframes sway {
-  50% {
-    rotate: 12deg;
   }
 }
