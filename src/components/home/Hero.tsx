@@ -19,17 +19,17 @@ const slides = [
     lead: "Skin &",
     accent: "Facials",
     text: "Cleansing, brightening and acne care, planned after a proper look at your skin.",
-    image: "/images/hero/facial.jpg",
-    alt: "Client resting with a white headband during a facial treatment",
-    focus: "object-[65%_50%]",
+    image: "/images/hero/face-mask.jpg",
+    alt: "Therapist brushing a green face mask onto a client",
+    focus: "object-center",
   },
   {
-    lead: "Glow &",
-    accent: "Wellness",
-    text: "Body treatments, IV drips and self-care rituals to help you feel like yourself again.",
-    image: "/images/hero/spa-robe.jpg",
-    alt: "Smiling woman in a white robe and towel enjoying a cup of coffee",
-    focus: "object-[50%_25%]",
+    lead: "Expert &",
+    accent: "Care",
+    text: "Trained hands working together, so every visit is unhurried and attentive.",
+    image: "/images/hero/team.jpg",
+    alt: "Three therapists treating two clients in a bright treatment room",
+    focus: "object-center",
   },
 ];
 
@@ -48,7 +48,7 @@ const cards = [
 
 /** Organic photo outline, expressed in 0–1 units so it scales with the box. */
 const blob =
-  "M.08.52C.02.34.1.1.27.08S.45.2.6.14.88.02.95.2 .94.5.97.68.9.97.7.94.48.8.32.88.04.9.05.76.11.62.08.52Z";
+  "M.02.5C.01.3.04.1.2.05S.46.08.68.03.96.05.98.24.96.52.99.7.97.95.78.96.52.93.3.98.04.93.02.76.03.64.02.5Z";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -81,7 +81,7 @@ export function Hero() {
         </clipPath>
       </svg>
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:min-h-[max(34rem,calc(100svh-13rem))] lg:grid-cols-[auto_1.25fr_1fr] lg:content-center lg:gap-y-0">
+      <div className="mx-auto grid w-full max-w-[110rem] items-center gap-10 px-5 py-10 sm:px-8 lg:min-h-[max(34rem,calc(100svh-13rem))] lg:grid-cols-[auto_2.1fr_1fr] lg:py-6 lg:content-center lg:gap-y-0">
         {/* Slide numbers */}
         <div className="order-4 flex items-center justify-center gap-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:flex-col lg:self-center">
           {slides.map((item, index) => (
@@ -113,14 +113,14 @@ export function Hero() {
           onPointerLeave={() => setHovered(false)}
           className="relative order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
         >
-          <div className="relative mx-auto aspect-[5/4] w-full max-w-2xl">
-            <div className="float absolute inset-0">
+          <div className="relative mx-auto aspect-[3/2] w-full lg:max-w-[max(36rem,calc((100svh-17rem)*1.5))]">
+            <div className="float absolute inset-x-0 -inset-y-[5%]">
               <BrushStrokes />
             </div>
-            <Leaves className="absolute -top-8 left-0 h-36 -rotate-12 text-clay-500/60" />
+            <Leaves className="absolute -top-6 -left-4 h-36 -rotate-12 text-clay-500/60" />
             <Leaves className="absolute right-2 -bottom-10 h-40 rotate-[28deg] text-clay-700/50" />
 
-            <div className="blob-in absolute inset-[4%] [clip-path:url(#hero-blob)]">
+            <div className="blob-in absolute inset-[1%] [clip-path:url(#hero-blob)]">
               {slides.map((item, index) => (
                 <Image
                   key={item.image}
@@ -128,7 +128,7 @@ export function Hero() {
                   alt={item.alt}
                   aria-hidden={index !== active}
                   fill
-                  sizes="(min-width: 64rem) 42rem, 100vw"
+                  sizes="(min-width: 64rem) 65vw, 100vw"
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : "auto"}
                   className={cn(
@@ -169,7 +169,7 @@ export function Hero() {
         {/* Words */}
         <div className="order-1 text-center lg:col-start-3 lg:row-start-1 lg:self-end lg:text-right">
           <div key={slide.accent} className="slide-in">
-            <h1 className="font-script text-[clamp(2.75rem,4.6vw,4.25rem)] leading-tight text-espresso-900">
+            <h1 className="font-script text-[clamp(2.75rem,3.6vw,4rem)] leading-tight text-espresso-900">
               {slide.lead}{" "}
               <span className="inline-block bg-clay-700 px-4 pb-1 text-ivory">
                 {slide.accent}
