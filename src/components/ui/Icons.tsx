@@ -74,3 +74,30 @@ export const CloseIcon = (props: IconProps) => (
     <path d="m6 6 12 12M18 6 6 18" />
   </Icon>
 );
+
+export const ConsultIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="10.5" cy="10.5" r="6.5" />
+    <path d="m15.500 15.500 5 5M8 11c1.500 1.800 3.500 1.800 5 0" />
+  </Icon>
+);
+
+export const HandsIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M12 21C6 17.500 3.500 14 3.500 10a4 4 0 0 1 8.500-1.500A4 4 0 0 1 20.500 10c0 4-2.500 7.500-8.500 11Z" />
+  </Icon>
+);
+
+export const HygieneIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M12 3 4.500 6v5c0 5 3.200 8.400 7.500 10 4.300-1.600 7.500-5 7.500-10V6L12 3Z" />
+    <path d="m8.500 12 2.500 2.500 4.500-5" />
+  </Icon>
+);
+
+export const HonestIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M4 5h16v11H10l-5 4v-4H4V5Z" />
+    <path d="M8.500 9h7M8.500 12h4" />
+  </Icon>
+);

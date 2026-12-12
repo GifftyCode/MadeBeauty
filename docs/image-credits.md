@@ -13,3 +13,4 @@ testimonials or treatment results.
 | `public/images/hero/hot-stone.jpg` | https://unsplash.com/photos/SMwCQZWayj0 |
 | `public/images/hero/body-oils.jpg` | https://unsplash.com/photos/4YxG1l8GZZM |
 | `public/images/hero/skincare.jpg` | https://unsplash.com/photos/WrZutKjrI2U |
+| `public/images/about/face-mask.jpg` | https://unsplash.com/photos/TLLro7iVLtk |
