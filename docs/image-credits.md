@@ -18,3 +18,7 @@ testimonials or treatment results.
 | `public/images/services/skin-correction.jpg` | https://unsplash.com/photos/_sYJQjqopus |
 | `public/images/services/teeth-whitening.jpg` | https://unsplash.com/photos/DrVJk1EaPSc |
 | `public/images/services/wellness.jpg` | https://unsplash.com/photos/lZifbvzxeVE |
+| `public/images/products/cleanser.jpg` | https://unsplash.com/photos/Xp0bTCLD07k |
+| `public/images/products/body-wash.jpg` | https://unsplash.com/photos/NNcQPOxjJcE |
+| `public/images/products/serum.jpg` | https://unsplash.com/photos/mbWsdP0DTvY |
+| `public/images/products/body-butter.jpg` | https://unsplash.com/photos/DhEQCtxSHXI |

@@ -5,14 +5,8 @@ import { Container } from "@/components/ui/Container";
 import { ScriptHeading } from "@/components/ui/ScriptHeading";
 import { bookingHref } from "@/config/navigation";
 import { popularTreatments } from "@/config/services";
+import { formatNaira } from "@/lib/money";
 import { Leaves } from "./HeroDecor";
-
-const naira = new Intl.NumberFormat("en-NG", {
-  style: "currency",
-  currency: "NGN",
-  currencyDisplay: "narrowSymbol",
-  maximumFractionDigits: 0,
-});
 
 export function PopularTreatments() {
   return (
@@ -46,7 +40,7 @@ export function PopularTreatments() {
                   </span>
                   <span className="shrink-0 text-right">
                     <span className="block font-semibold text-clay-700">
-                      {naira.format(treatment.price)}
+                      {formatNaira(treatment.price)}
                     </span>
                     <span className="text-xs tracking-[0.14em] text-muted uppercase">
                       Book{" "}

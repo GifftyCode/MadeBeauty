@@ -1,6 +1,8 @@
 import { About } from "@/components/home/About";
+import { FeaturedProducts } from "@/components/home/FeaturedProducts";
 import { FeaturedServices } from "@/components/home/FeaturedServices";
 import { Hero } from "@/components/home/Hero";
+import { OfferBanner } from "@/components/home/OfferBanner";
 import { PopularTreatments } from "@/components/home/PopularTreatments";
 import { QuickActions } from "@/components/home/QuickActions";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
@@ -15,6 +17,8 @@ export default function Home() {
       <QuickActions />
       <FeaturedServices />
       <PopularTreatments />
+      <FeaturedProducts />
+      <OfferBanner />
       <About />
       <WhyChooseUs />
     </>
