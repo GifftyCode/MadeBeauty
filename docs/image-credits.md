@@ -8,10 +8,8 @@ testimonials or treatment results.
 | File | Source |
 | --- | --- |
 | `public/images/hero/massage.jpg` | https://unsplash.com/photos/VWELT4w5jj8 |
-| `public/images/hero/face-mask.jpg` | https://unsplash.com/photos/TLLro7iVLtk |
-| `public/images/hero/team.jpg` | https://unsplash.com/photos/kygrWmp-GdE |
+| `public/images/hero/facial.jpg` | https://unsplash.com/photos/1K2iQQM31D0 |
+| `public/images/hero/spa-robe.jpg` | https://unsplash.com/photos/crnAlC9fcqE |
+| `public/images/hero/hot-stone.jpg` | https://unsplash.com/photos/SMwCQZWayj0 |
 | `public/images/hero/body-oils.jpg` | https://unsplash.com/photos/4YxG1l8GZZM |
 | `public/images/hero/skincare.jpg` | https://unsplash.com/photos/WrZutKjrI2U |
-
-Note: the staff in `team.jpg` wear another business's logo, so replace it
-before launch.

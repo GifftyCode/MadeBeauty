@@ -33,7 +33,6 @@ export function BrushStrokes() {
     <svg
       viewBox="0 0 600 480"
       aria-hidden="true"
-      preserveAspectRatio="none"
       className="pointer-events-none absolute inset-0 size-full overflow-visible"
     >
       <filter id="brush" x="-20%" y="-20%" width="140%" height="140%">
