@@ -8,12 +8,12 @@ export function TopBar() {
   const [phone] = siteConfig.phones;
 
   return (
-    <div className="hidden h-11 bg-cream text-xs text-muted xl:block">
+    <div className="hidden h-11 bg-clay-700 text-xs text-ivory xl:block">
       <Container className="flex h-full items-center justify-between">
-        <ul className="flex items-center divide-x divide-line [&>li]:flex [&>li]:items-center [&>li]:gap-2 [&>li]:px-4 [&>li:first-child]:pl-0">
+        <ul className="flex items-center divide-x divide-ivory/25 [&>li]:flex [&>li]:items-center [&>li]:gap-2 [&>li]:px-4 [&>li:first-child]:pl-0">
           <li>
             <PhoneIcon />
-            <a href={phone.href} className="hover:text-clay-700">
+            <a href={phone.href} className="hover:text-champagne">
               {phone.label}
             </a>
           </li>
@@ -21,7 +21,7 @@ export function TopBar() {
             <MailIcon />
             <a
               href={`mailto:${siteConfig.email}`}
-              className="hover:text-clay-700"
+              className="hover:text-champagne"
             >
               {siteConfig.email}
             </a>
@@ -36,7 +36,7 @@ export function TopBar() {
             <PinIcon />
             {siteConfig.address}
           </p>
-          <SocialLinks itemClassName="size-7 hover:bg-blush" />
+          <SocialLinks itemClassName="size-7 hover:bg-ivory/15" />
         </div>
       </Container>
     </div>
