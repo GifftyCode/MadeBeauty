@@ -1,18 +1,7 @@
 import { Hero } from "@/components/home/Hero";
 import { QuickActions } from "@/components/home/QuickActions";
 import { Marquee } from "@/components/motion/Marquee";
-
-const signatureServices = [
-  "Relaxation massage",
-  "Acne treatment",
-  "Facials",
-  "Fat reduction",
-  "Stretch mark removal",
-  "Teeth whitening",
-  "IV drips",
-  "Skin analysis",
-  "Derma fillers",
-];
+import { signatureServices } from "@/config/services";
 
 export default function Home() {
   return (

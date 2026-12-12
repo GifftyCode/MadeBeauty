@@ -62,3 +62,13 @@
     translate: -50% 0;
   }
 }
+
+.sway {
+  animation: sway 14s ease-in-out infinite;
+}
+
+@keyframes sway {
+  50% {
+    rotate: 12deg;
+  }
+}

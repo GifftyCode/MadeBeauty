@@ -11,3 +11,6 @@ testimonials or treatment results.
 | `public/images/hero/spa-robe.jpg` | https://unsplash.com/photos/crnAlC9fcqE |
 | `public/images/hero/skin-glow.jpg` | https://unsplash.com/photos/1I3_xTAXTxo |
 | `public/images/hero/hot-stone.jpg` | https://unsplash.com/photos/SMwCQZWayj0 |
+| `public/images/preview/studio.jpg` | https://unsplash.com/photos/XhhB5DCpbSA |
+| `public/images/preview/facial.jpg` | https://unsplash.com/photos/1K2iQQM31D0 |
+| `public/images/preview/mask.jpg` | https://unsplash.com/photos/TLLro7iVLtk |
