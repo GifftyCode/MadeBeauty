@@ -5,6 +5,8 @@ import { Hero } from "@/components/home/Hero";
 import { OfferBanner } from "@/components/home/OfferBanner";
 import { PopularTreatments } from "@/components/home/PopularTreatments";
 import { QuickActions } from "@/components/home/QuickActions";
+import { Results } from "@/components/home/Results";
+import { Testimonials } from "@/components/home/Testimonials";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { Marquee } from "@/components/motion/Marquee";
 import { signatureServices } from "@/config/services";
@@ -21,6 +23,8 @@ export default function Home() {
       <OfferBanner />
       <About />
       <WhyChooseUs />
+      <Results />
+      <Testimonials />
     </>
   );
 }
