@@ -22,3 +22,7 @@ testimonials or treatment results.
 | `public/images/products/body-wash.jpg` | https://unsplash.com/photos/NNcQPOxjJcE |
 | `public/images/products/serum.jpg` | https://unsplash.com/photos/mbWsdP0DTvY |
 | `public/images/products/body-butter.jpg` | https://unsplash.com/photos/DhEQCtxSHXI |
+| `public/images/about/welcome.jpg` | https://unsplash.com/photos/VxAwTeiqDao |
+| `public/images/about/towels.jpg` | https://unsplash.com/photos/3Sz45ULJmUE |
+| `public/images/about/candle.jpg` | https://unsplash.com/photos/q8xEBCO6DQg |
+| `public/images/about/preparing.jpg` | https://unsplash.com/photos/myyKTlInl4Q |
