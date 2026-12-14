@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ScriptHeading } from "@/components/ui/ScriptHeading";
 import { bookingHref } from "@/config/navigation";
-import { popularTreatments } from "@/config/services";
+import { popularTreatments } from "@/config/treatments";
 import { formatNaira } from "@/lib/money";
 import { Leaves } from "./HeroDecor";
 

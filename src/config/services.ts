@@ -56,15 +56,3 @@ export const serviceCategories = [
     alt: "Clear IV drip line by a bright window",
   },
 ];
-
-/** PLACEHOLDER durations and prices (naira): confirm with the client. */
-export const popularTreatments = [
-  { name: "Relaxation massage", minutes: 60, price: 25000 },
-  { name: "Deep cleansing facial", minutes: 60, price: 20000 },
-  { name: "Acne treatment", minutes: 75, price: 30000 },
-  { name: "Skin analysis test", minutes: 30, price: 10000 },
-  { name: "Stretch mark treatment", minutes: 60, price: 35000 },
-  { name: "Teeth whitening", minutes: 45, price: 40000 },
-  { name: "Skin tag removal", minutes: 30, price: 15000 },
-  { name: "Brightening body wash", minutes: 45, price: 18000 },
-];
