@@ -21,7 +21,7 @@ export function ScriptHeading({
         className,
       )}
     >
-      {lead}{" "}
+      {lead && `${lead} `}
       <span className="inline-block bg-clay-700 px-4 pb-1 text-ivory">
         {accent}
       </span>
