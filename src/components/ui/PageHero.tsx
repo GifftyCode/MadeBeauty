@@ -10,6 +10,8 @@ const shape =
 
 type PageHeroProps = {
   crumb: string;
+  /** A level between Home and this page. */
+  parent?: { label: string; href: string };
   lead: string;
   accent: string;
   text: string;
@@ -20,6 +22,7 @@ type PageHeroProps = {
 /** Banner for inner pages. */
 export function PageHero({
   crumb,
+  parent,
   lead,
   accent,
   text,
@@ -37,6 +40,16 @@ export function PageHero({
             <span aria-hidden="true" className="mx-2">
               /
             </span>
+            {parent && (
+              <>
+                <Link href={parent.href} className="hover:text-clay-700">
+                  {parent.label}
+                </Link>
+                <span aria-hidden="true" className="mx-2">
+                  /
+                </span>
+              </>
+            )}
             <span aria-current="page">{crumb}</span>
           </nav>
           <ScriptHeading as="h1" lead={lead} accent={accent} className="mt-5" />
