@@ -17,6 +17,10 @@ export const siteConfig = {
   email: "hello@madebeautyspa.com", // PLACEHOLDER
   address: "Lagos, Nigeria", // PLACEHOLDER
   hours: "Mon – Sat, 9:00 AM – 7:00 PM", // PLACEHOLDER
+  /** Set SITE_URL to the real domain when the site is deployed. */
+  url: process.env.SITE_URL ?? "http://localhost:3000",
+  /** Search engines are kept out until SITE_LIVE is "true". */
+  live: process.env.SITE_LIVE === "true",
   social: {
     instagram: "https://www.instagram.com/madebeauty_spa",
   },

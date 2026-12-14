@@ -20,3 +20,10 @@ Open http://localhost:3000
 | `src/components/brand` | Logo components |
 | `src/components/ui` | Reusable interface components |
 | `src/config/site.ts` | Business details (placeholders are marked) |
+
+## Deployment settings
+
+- `SITE_URL`: the public address, for example `https://example.com`.
+- `SITE_LIVE`: set to `true` only when real content is in place. Until then search engines are told to stay out.
+
+Both are read at build time.

@@ -26,6 +26,15 @@ const onest = Onest({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    locale: "en_NG",
+    url: "./",
+  },
+  robots: siteConfig.live ? undefined : { index: false, follow: false },
   title: {
     default: `${siteConfig.name} | ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
@@ -36,6 +45,18 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#22110a",
 };
+
+// Tells search engines what kind of business this is. Add the street address
+// once the client confirms it.
+const businessJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  name: siteConfig.legalName,
+  description: siteConfig.description,
+  url: siteConfig.url,
+  telephone: siteConfig.phones.map((phone) => phone.href.replace("tel:", "")),
+  sameAs: [siteConfig.social.instagram],
+}).replace(/</g, "\\u003c");
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -51,6 +72,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: businessJsonLd }}
+        />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}
