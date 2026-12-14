@@ -7,9 +7,8 @@ import { Suspense, useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ScriptHeading } from "@/components/ui/ScriptHeading";
-import { bookingHref } from "@/config/navigation";
 import { serviceCategories } from "@/config/services";
-import { treatmentCategories } from "@/config/treatments";
+import { treatmentCategories, treatmentHref } from "@/config/treatments";
 import { cn } from "@/lib/cn";
 import { formatNaira } from "@/lib/money";
 
@@ -140,7 +139,12 @@ function Directory({ initialQuery }: { initialQuery: string }) {
                   className="flex flex-col rounded-3xl border border-line bg-white p-6 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-soft"
                 >
                   <h3 className="text-2xl font-semibold text-espresso-900">
-                    {treatment.name}
+                    <Link
+                      href={treatmentHref(treatment.name)}
+                      className="hover:text-clay-700"
+                    >
+                      {treatment.name}
+                    </Link>
                   </h3>
                   <p className="mt-2 grow text-sm leading-7 text-muted">
                     {treatment.summary}
@@ -154,11 +158,11 @@ function Directory({ initialQuery }: { initialQuery: string }) {
                     </span>
                   </p>
                   <Link
-                    href={bookingHref}
+                    href={treatmentHref(treatment.name)}
                     className="group mt-3 inline-flex min-h-10 items-center gap-2 self-start text-xs font-semibold tracking-[0.18em] text-clay-800 uppercase"
                   >
-                    Book
-                    <span className="sr-only">{treatment.name}</span>
+                    View details
+                    <span className="sr-only">: {treatment.name}</span>
                     <span
                       aria-hidden="true"
                       className="transition-transform duration-300 group-hover:translate-x-1"

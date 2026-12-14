@@ -107,3 +107,24 @@ const allTreatments = treatmentCategories.flatMap((c) => c.treatments);
 export const popularTreatments = popularNames.flatMap((name) =>
   allTreatments.filter((treatment) => treatment.name === name),
 );
+
+export const treatmentSlug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+export const treatmentHref = (name: string) =>
+  `/services/${treatmentSlug(name)}`;
+
+export function findTreatment(slug: string) {
+  for (const category of treatmentCategories) {
+    const treatment = category.treatments.find(
+      (item) => treatmentSlug(item.name) === slug,
+    );
+    if (treatment) return { category, treatment };
+  }
+}
+
+export const treatmentSlugs = () =>
+  allTreatments.map((treatment) => treatmentSlug(treatment.name));
