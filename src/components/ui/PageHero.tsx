@@ -17,6 +17,8 @@ type PageHeroProps = {
   text: string;
   image: string;
   alt: string;
+  /** Set to "h2" when the page has its own main heading below. */
+  as?: "h1" | "h2";
 };
 
 /** Banner for inner pages. */
@@ -28,6 +30,7 @@ export function PageHero({
   text,
   image,
   alt,
+  as = "h1",
 }: PageHeroProps) {
   return (
     <section className="overflow-hidden bg-cream py-12 lg:py-16">
@@ -52,7 +55,7 @@ export function PageHero({
             )}
             <span aria-current="page">{crumb}</span>
           </nav>
-          <ScriptHeading as="h1" lead={lead} accent={accent} className="mt-5" />
+          <ScriptHeading as={as} lead={lead} accent={accent} className="mt-5" />
           <p className="mx-auto mt-5 max-w-lg text-lg leading-8 text-espresso-700 lg:mx-0">
             {text}
           </p>
