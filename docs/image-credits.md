@@ -31,3 +31,4 @@ testimonials or treatment results.
 | `public/images/products/face-mask.jpg` | https://unsplash.com/photos/EDNikQCXEt4 |
 | `public/images/products/body-lotion.jpg` | https://unsplash.com/photos/n-A9Mc7F7Fg |
 | `public/images/products/toner.jpg` | https://unsplash.com/photos/cq1zGLQIFyA |
+| `public/images/blog/skincare.jpg` | https://unsplash.com/photos/WrZutKjrI2U |
