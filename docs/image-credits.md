@@ -26,3 +26,8 @@ testimonials or treatment results.
 | `public/images/about/towels.jpg` | https://unsplash.com/photos/3Sz45ULJmUE |
 | `public/images/about/candle.jpg` | https://unsplash.com/photos/q8xEBCO6DQg |
 | `public/images/about/preparing.jpg` | https://unsplash.com/photos/myyKTlInl4Q |
+| `public/images/products/moisturiser.jpg` | https://unsplash.com/photos/01YhA5XDDLk |
+| `public/images/products/night-cream.jpg` | https://unsplash.com/photos/cuIBDhJ58Yk |
+| `public/images/products/face-mask.jpg` | https://unsplash.com/photos/EDNikQCXEt4 |
+| `public/images/products/body-lotion.jpg` | https://unsplash.com/photos/n-A9Mc7F7Fg |
+| `public/images/products/toner.jpg` | https://unsplash.com/photos/cq1zGLQIFyA |
