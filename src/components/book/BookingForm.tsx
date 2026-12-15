@@ -4,10 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
-import {
-  treatmentCategories,
-  treatmentSlug,
-} from "@/config/treatments";
+import { serviceCategories } from "@/config/services";
+import type { Treatment } from "@/config/treatments";
 
 const times = ["Morning", "Afternoon", "Evening", "Any time"];
 const consultation = "Consultation (not sure what I need)";
@@ -28,13 +26,17 @@ const toDate = (value: string) =>
  * sends from their own WhatsApp or email app. Nothing is stored, and nothing
  * is confirmed until the spa replies.
  */
-export function BookingForm() {
+export function BookingForm({
+  catalogue,
+}: {
+  catalogue: { id: string; treatments: Treatment[] }[];
+}) {
   const params = useSearchParams();
   const requested = params.get("treatment");
   const initial =
-    treatmentCategories
+    catalogue
       .flatMap((category) => category.treatments)
-      .find((treatment) => treatmentSlug(treatment.name) === requested)
+      .find((treatment) => treatment.slug === requested)
       ?.name ?? (params.get("type") === "consultation" ? consultation : "");
 
   const dateRef = useRef<HTMLInputElement>(null);
@@ -129,7 +131,7 @@ export function BookingForm() {
             Choose a treatment
           </option>
           <option>{consultation}</option>
-          {treatmentCategories.map((category) => (
+          {catalogue.map((category) => (
             <optgroup key={category.id} label={categoryLabels[category.id]}>
               {category.treatments.map((treatment) => (
                 <option key={treatment.name}>{treatment.name}</option>
@@ -188,11 +190,6 @@ export function BookingForm() {
   );
 }
 
-const categoryLabels: Record<string, string> = {
-  "spa-relaxation": "Spa & Relaxation",
-  "skin-facials": "Skin & Facials",
-  "body-contouring": "Body Contouring",
-  "skin-correction": "Scar & Skin Correction",
-  "dental-aesthetics": "Teeth Whitening",
-  wellness: "IV Drips & Wellness",
-};
+const categoryLabels = Object.fromEntries(
+  serviceCategories.map((category) => [category.id, category.title]),
+);

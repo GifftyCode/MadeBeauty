@@ -39,3 +39,24 @@ model Session {
 
   @@index([userId])
 }
+
+model Treatment {
+  id         String   @id @default(cuid())
+  /// Stays the same when the name changes, so links keep working.
+  slug       String   @unique
+  name       String
+  /// One of the category ids in src/config/services.ts.
+  categoryId String
+  summary    String
+  minutes    Int
+  /// Naira.
+  price      Int
+  /// Hidden from the website and from booking when false.
+  active     Boolean  @default(true)
+  popular    Boolean  @default(false)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([categoryId, sortOrder])
+}

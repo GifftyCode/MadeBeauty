@@ -8,27 +8,23 @@ import { PageHero } from "@/components/ui/PageHero";
 import { faqs } from "@/config/faqs";
 import { serviceCategories } from "@/config/services";
 import { siteConfig } from "@/config/site";
-import { categoryGuides, treatmentDetails } from "@/config/treatment-details";
-import {
-  findTreatment,
-  treatmentHref,
-  treatmentSlugs,
-  bookTreatmentHref,
-} from "@/config/treatments";
+import { categoryGuides, detailFor } from "@/config/treatment-details";
+import { bookTreatmentHref, treatmentHref } from "@/config/treatments";
+import { findTreatment, getTreatmentSlugs } from "@/lib/catalogue";
 import { formatNaira } from "@/lib/money";
 
 // Every treatment page is built in advance, so navigation can simply wait for it
 // without a placeholder. This also keeps a true 404 for unknown addresses.
 export const instant = false;
 
-export function generateStaticParams() {
-  return treatmentSlugs().map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getTreatmentSlugs()).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/services/[slug]">): Promise<Metadata> {
-  const found = findTreatment((await params).slug);
+  const found = await findTreatment((await params).slug);
   if (!found) return { title: "Treatment not found" };
   return {
     title: found.treatment.name,
@@ -61,20 +57,21 @@ function List({ title, items }: { title: string; items: string[] }) {
 export default async function TreatmentPage({
   params,
 }: PageProps<"/services/[slug]">) {
-  const found = findTreatment((await params).slug);
+  const { slug } = await params;
+  const found = await findTreatment(slug);
   if (!found) notFound();
 
   const { treatment, category } = found;
-  const detail = treatmentDetails[treatment.name];
+  const detail = detailFor(treatment.slug);
   const guide = categoryGuides[category.id];
   const info = serviceCategories.find((item) => item.id === category.id);
-  if (!detail || !guide || !info) notFound();
+  if (!guide || !info) notFound();
 
   const enquiry = `${siteConfig.whatsapp}?text=${encodeURIComponent(
     `Hello, I have a question about ${treatment.name}.`,
   )}`;
   const related = category.treatments
-    .filter((item) => item.name !== treatment.name)
+    .filter((item) => item.slug !== treatment.slug)
     .slice(0, 3);
   const facts = [
     { label: "Duration", value: `About ${treatment.minutes} minutes` },
@@ -110,9 +107,11 @@ export default async function TreatmentPage({
               </p>
             </Reveal>
 
-            <Reveal>
-              <List title="What it is for" items={detail.benefits} />
-            </Reveal>
+            {detail.benefits.length > 0 && (
+              <Reveal>
+                <List title="What it is for" items={detail.benefits} />
+              </Reveal>
+            )}
 
             <Reveal>
               <h2 className="text-3xl font-semibold text-espresso-900">
@@ -164,7 +163,7 @@ export default async function TreatmentPage({
               ))}
             </dl>
             <div className="mt-6 grid gap-3">
-              <ButtonLink href={bookTreatmentHref(treatment.name)} variant="light">
+              <ButtonLink href={bookTreatmentHref(treatment.slug)} variant="light">
                 Book now
               </ButtonLink>
               <ButtonLink href={enquiry} target="_blank" rel="noreferrer">
@@ -203,9 +202,9 @@ export default async function TreatmentPage({
             </h2>
             <ul className="mt-6 space-y-3">
               {related.map((item) => (
-                <li key={item.name}>
+                <li key={item.slug}>
                   <Link
-                    href={treatmentHref(item.name)}
+                    href={treatmentHref(item.slug)}
                     className="flex min-h-20 items-center justify-between gap-4 rounded-3xl bg-white px-6 py-4 transition-[translate] duration-300 hover:-translate-y-0.5"
                   >
                     <span className="font-display text-xl font-semibold text-espresso-900">

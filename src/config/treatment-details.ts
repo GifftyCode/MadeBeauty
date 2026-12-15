@@ -1,3 +1,5 @@
+import { treatmentSlug } from "./treatments";
+
 /**
  * DRAFT clinical wording. Every entry must be checked and approved by a
  * qualified practitioner before launch. Never promise results.
@@ -101,3 +103,20 @@ export const categoryGuides: Record<string, Guide> = {
     cautions: ["Pregnancy or breastfeeding", "A serious medical condition without your doctor's advice"],
   },
 };
+
+const bySlug = Object.fromEntries(
+  Object.entries(treatmentDetails).map(([name, detail]) => [
+    treatmentSlug(name),
+    detail,
+  ]),
+);
+
+/** Treatments added later by the spa have no drafted wording yet. */
+const generic: Detail = {
+  benefits: [],
+  suits: "Tell us what you would like and we will say whether it is right for you at your consultation.",
+  sessions: "Agreed at your consultation",
+  downtime: "Discussed at your consultation",
+};
+
+export const detailFor = (slug: string): Detail => bySlug[slug] ?? generic;

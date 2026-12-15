@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { ScriptHeading } from "@/components/ui/ScriptHeading";
 import { siteConfig } from "@/config/site";
+import { getCatalogue } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
   title: "Book an Appointment",
@@ -19,7 +20,8 @@ const steps = [
   "We reply to confirm your time and answer any questions.",
 ];
 
-export default function BookPage() {
+export default async function BookPage() {
+  const catalogue = await getCatalogue();
   return (
     <>
       <PageHero
@@ -37,7 +39,7 @@ export default function BookPage() {
             <ScriptHeading lead="Request an" accent="Appointment" />
             <div className="mt-8">
               <Suspense>
-                <BookingForm />
+                <BookingForm catalogue={catalogue} />
               </Suspense>
             </div>
           </Reveal>

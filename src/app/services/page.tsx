@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ServiceDirectory } from "@/components/services/ServiceDirectory";
 import { PageHero } from "@/components/ui/PageHero";
+import { getCatalogue } from "@/lib/catalogue";
 
 export const metadata: Metadata = {
   title: "Services & Treatments",
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
     "Explore massage, facials, body contouring, skin correction, teeth whitening and wellness treatments at MadeBeauty Spa & Skin Clinic.",
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const catalogue = await getCatalogue();
   return (
     <>
       <PageHero
@@ -19,7 +21,7 @@ export default function ServicesPage() {
         image="/images/hero/facial.jpg"
         alt="Guest receiving a facial"
       />
-      <ServiceDirectory />
+      <ServiceDirectory catalogue={catalogue} />
     </>
   );
 }

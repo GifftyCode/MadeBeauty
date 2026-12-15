@@ -8,12 +8,14 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ScriptHeading } from "@/components/ui/ScriptHeading";
 import { serviceCategories } from "@/config/services";
-import { treatmentCategories, treatmentHref } from "@/config/treatments";
+import { treatmentHref, type Treatment } from "@/config/treatments";
 import { cn } from "@/lib/cn";
 import { formatNaira } from "@/lib/money";
 
 /** Matches every word typed against the treatment and its category. */
-function search(query: string) {
+type Catalogue = { id: string; note?: string; treatments: Treatment[] }[];
+
+function search(treatmentCategories: Catalogue, query: string) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
 
   return serviceCategories.flatMap((category) => {
@@ -30,9 +32,15 @@ function search(query: string) {
   });
 }
 
-function Directory({ initialQuery }: { initialQuery: string }) {
+function Directory({
+  catalogue,
+  initialQuery,
+}: {
+  catalogue: Catalogue;
+  initialQuery: string;
+}) {
   const [query, setQuery] = useState(initialQuery);
-  const results = search(query);
+  const results = search(catalogue, query);
   const count = results.reduce((n, c) => n + c.treatments.length, 0);
 
   // The list is redrawn once the address is read, which loses the browser's
@@ -135,12 +143,12 @@ function Directory({ initialQuery }: { initialQuery: string }) {
             <ul className="grid content-start gap-4 sm:grid-cols-2">
               {category.treatments.map((treatment) => (
                 <li
-                  key={treatment.name}
+                  key={treatment.slug}
                   className="flex flex-col rounded-3xl border border-line bg-white p-6 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-soft"
                 >
                   <h3 className="text-2xl font-semibold text-espresso-900">
                     <Link
-                      href={treatmentHref(treatment.name)}
+                      href={treatmentHref(treatment.slug)}
                       className="hover:text-clay-700"
                     >
                       {treatment.name}
@@ -158,7 +166,7 @@ function Directory({ initialQuery }: { initialQuery: string }) {
                     </span>
                   </p>
                   <Link
-                    href={treatmentHref(treatment.name)}
+                    href={treatmentHref(treatment.slug)}
                     className="group mt-3 inline-flex min-h-10 items-center gap-2 self-start text-xs font-semibold tracking-[0.18em] text-clay-800 uppercase"
                   >
                     View details
@@ -180,16 +188,16 @@ function Directory({ initialQuery }: { initialQuery: string }) {
   );
 }
 
-function DirectoryFromUrl() {
+function DirectoryFromUrl({ catalogue }: { catalogue: Catalogue }) {
   const query = useSearchParams().get("q") ?? "";
   // The key starts the box afresh when the address changes.
-  return <Directory key={query} initialQuery={query} />;
+  return <Directory key={query} catalogue={catalogue} initialQuery={query} />;
 }
 
-export function ServiceDirectory() {
+export function ServiceDirectory({ catalogue }: { catalogue: Catalogue }) {
   return (
-    <Suspense fallback={<Directory initialQuery="" />}>
-      <DirectoryFromUrl />
+    <Suspense fallback={<Directory catalogue={catalogue} initialQuery="" />}>
+      <DirectoryFromUrl catalogue={catalogue} />
     </Suspense>
   );
 }

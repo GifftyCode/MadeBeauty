@@ -3,11 +3,13 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ScriptHeading } from "@/components/ui/ScriptHeading";
-import { bookTreatmentHref, popularTreatments } from "@/config/treatments";
+import { bookTreatmentHref } from "@/config/treatments";
+import { getPopularTreatments } from "@/lib/catalogue";
 import { formatNaira } from "@/lib/money";
 import { Leaves } from "./HeroDecor";
 
-export function PopularTreatments() {
+export async function PopularTreatments() {
+  const popularTreatments = await getPopularTreatments();
   return (
     <section className="relative overflow-hidden bg-cream py-20 lg:py-28">
       <Leaves className="absolute top-12 right-6 hidden h-48 rotate-12 text-clay-500/40 md:block" />
@@ -24,9 +26,9 @@ export function PopularTreatments() {
         <Reveal className="mt-12 rounded-[2rem] bg-white px-6 py-4 shadow-soft sm:px-10">
           <ul className="grid gap-x-16 lg:grid-cols-2">
             {popularTreatments.map((treatment) => (
-              <li key={treatment.name} className="border-b border-line last:border-0 lg:[&:nth-last-child(2)]:border-0">
+              <li key={treatment.slug} className="border-b border-line last:border-0 lg:[&:nth-last-child(2)]:border-0">
                 <Link
-                  href={bookTreatmentHref(treatment.name)}
+                  href={bookTreatmentHref(treatment.slug)}
                   className="group flex min-h-24 items-center justify-between gap-4 py-4"
                 >
                   <span>

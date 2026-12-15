@@ -4,7 +4,10 @@
  * results.
  */
 export type Treatment = {
+  /** Used in web addresses. Never changes once published. */
+  slug: string;
   name: string;
+  popular: boolean;
   summary: string;
   minutes: number;
   price: number;
@@ -18,12 +21,36 @@ type Category = {
   treatments: Treatment[];
 };
 
+const popularNames = [
+  "Relaxation massage",
+  "Deep cleansing facial",
+  "Acne treatment",
+  "Skin analysis test",
+  "Stretch mark treatment",
+  "Teeth whitening",
+  "Skin tag removal",
+  "Brightening body wash",
+];
+
+export const treatmentSlug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 const t = (
   name: string,
   minutes: number,
   price: number,
   summary: string,
-): Treatment => ({ name, minutes, price, summary });
+): Treatment => ({
+  slug: treatmentSlug(name),
+  name,
+  popular: popularNames.includes(name),
+  minutes,
+  price,
+  summary,
+});
 
 export const treatmentCategories: Category[] = [
   {
@@ -90,45 +117,8 @@ export const treatmentCategories: Category[] = [
   },
 ];
 
-const popularNames = [
-  "Relaxation massage",
-  "Deep cleansing facial",
-  "Acne treatment",
-  "Skin analysis test",
-  "Stretch mark treatment",
-  "Teeth whitening",
-  "Skin tag removal",
-  "Brightening body wash",
-];
-
-const allTreatments = treatmentCategories.flatMap((c) => c.treatments);
-
-/** Shown on the homepage; details come from the directory above. */
-export const popularTreatments = popularNames.flatMap((name) =>
-  allTreatments.filter((treatment) => treatment.name === name),
-);
-
-export const treatmentSlug = (name: string) =>
-  name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-export const treatmentHref = (name: string) =>
-  `/services/${treatmentSlug(name)}`;
-
-export function findTreatment(slug: string) {
-  for (const category of treatmentCategories) {
-    const treatment = category.treatments.find(
-      (item) => treatmentSlug(item.name) === slug,
-    );
-    if (treatment) return { category, treatment };
-  }
-}
-
-export const treatmentSlugs = () =>
-  allTreatments.map((treatment) => treatmentSlug(treatment.name));
 
 /** Opens the booking page with this treatment already chosen. */
-export const bookTreatmentHref = (name: string) =>
-  `/book?treatment=${treatmentSlug(name)}`;
+export const bookTreatmentHref = (slug: string) => `/book?treatment=${slug}`;
+
+export const treatmentHref = (slug: string) => `/services/${slug}`;
