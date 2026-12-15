@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "@/app/actions/auth";
 import { PasswordForm, ProfileForm } from "@/components/auth/AccountForms";
+import { VerifyBanner } from "@/components/auth/RecoveryForms";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { db } from "@/lib/db";
@@ -72,6 +73,8 @@ async function Dashboard() {
         </div>
       </div>
 
+      {!user.emailVerifiedAt && <VerifyBanner />}
+
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <div className={card}>
           <h2 className={title}>Appointments</h2>
@@ -121,14 +124,9 @@ async function Dashboard() {
               You have not placed an order yet.
             </p>
           )}
-          <div className="mt-6 flex flex-wrap gap-3">
-            <ButtonLink href="/services" variant="outline">
-              Treatments
-            </ButtonLink>
-            <ButtonLink href="/shop" variant="outline">
-              Shop
-            </ButtonLink>
-          </div>
+          <ButtonLink href="/shop" variant="outline" className="mt-6">
+            Visit the shop
+          </ButtonLink>
         </div>
 
         <div className={card}>

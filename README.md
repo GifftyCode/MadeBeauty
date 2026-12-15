@@ -57,3 +57,7 @@ Confirmation and admin emails go through the SMTP account in `SMTP_URL` (any pro
 Customers fill a cart (kept in their browser), check out as a guest or signed in, and choose pickup or delivery. Orders are paid on collection or delivery for now. Delivery fee and area are in `src/config/shop.ts`. Products, stock and orders are managed under `/admin`.
 
 To add Paystack: put the keys in `.env` as `PAYSTACK_SECRET_KEY` and `PAYSTACK_PUBLIC_KEY` (use test keys first), then add a Paystack option in `src/components/cart/CheckoutForm.tsx`, start the payment in `src/app/actions/shop.ts`, and confirm it in a webhook route that checks Paystack's signature and sets the order's `paymentStatus` to `PAID`. The `Order` table already has `paymentMethod` (including `PAYSTACK`) and `paymentStatus` for this. Never mark an order paid from the browser.
+
+## Free hosting for the demo
+
+Everything here runs on free tiers: a free Next.js host (for example Vercel's free plan), a free PostgreSQL such as Neon (it supports the booking overlap protection), and a free SMTP plan for email (for example Brevo or Resend). Set `DATABASE_URL`, `SMTP_URL`, `MAIL_FROM`, `ADMIN_NOTIFY_EMAIL`, `SITE_URL` and run `npx prisma migrate deploy` once. Keep `SITE_LIVE` unset so search engines stay away until the client approves. Free tiers sleep or limit usage, so move to paid hosting before launch.
