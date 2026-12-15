@@ -48,11 +48,18 @@ async function Dashboard() {
             Welcome, {user.name.split(" ")[0]}
           </h1>
         </div>
-        <form action={logout}>
-          <Button type="submit" variant="outline">
-            Sign out
-          </Button>
-        </form>
+        <div className="flex flex-wrap gap-3">
+          {user.role === "ADMIN" && (
+            <ButtonLink href="/admin" variant="dark">
+              Admin
+            </ButtonLink>
+          )}
+          <form action={logout}>
+            <Button type="submit" variant="outline">
+              Sign out
+            </Button>
+          </form>
+        </div>
       </div>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-2">

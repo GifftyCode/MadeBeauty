@@ -37,3 +37,11 @@ PostgreSQL holds customer accounts. For local work, with Docker running:
 3. `npm run db:migrate` creates the tables.
 
 For deployment, set `DATABASE_URL` to the hosted database and run `npx prisma migrate deploy`.
+
+## Admin
+
+1. Register an account on the website.
+2. Make it an administrator: `npm run admin:make -- you@example.com`.
+3. Sign in and open `/admin`.
+
+Treatments, durations and prices are managed at `/admin/treatments`. If the treatments table is empty, the site shows the starter list from `src/config/treatments.ts`.

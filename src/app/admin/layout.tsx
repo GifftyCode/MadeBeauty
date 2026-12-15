@@ -1,0 +1,29 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Container } from "@/components/ui/Container";
+
+export const metadata: Metadata = {
+  title: { default: "Admin", template: "%s | Admin" },
+  robots: { index: false, follow: false },
+};
+
+export default function AdminLayout({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <nav aria-label="Admin" className="border-b border-line bg-white">
+        <Container className="flex gap-6 py-3 text-sm font-semibold text-espresso-900">
+          <Link href="/admin" className="hover:text-clay-700">
+            Overview
+          </Link>
+          <Link href="/admin/treatments" className="hover:text-clay-700">
+            Treatments
+          </Link>
+        </Container>
+      </nav>
+      <section className="min-h-[60vh] bg-cream py-12 lg:py-16">
+        <Container className="max-w-5xl">{children}</Container>
+      </section>
+    </>
+  );
+}
