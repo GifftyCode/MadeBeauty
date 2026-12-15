@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       category.treatments.map((treatment) => treatmentHref(treatment.name)),
     ),
     ...posts.map((post) => `/blog/${post.slug}`),
+    "/book",
     ...legalLinks.map((link) => link.href),
   ];
 
