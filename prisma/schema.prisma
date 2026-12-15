@@ -103,3 +103,17 @@ model Booking {
   @@index([userId])
   @@index([email])
 }
+
+/// A period when the spa, or one room, cannot take bookings.
+model Closure {
+  id        String   @id @default(cuid())
+  startsAt  DateTime
+  endsAt    DateTime
+  /// Null closes the whole spa; 1 to 3 closes just that room.
+  room      Int?
+  /// For the team only; guests never see it.
+  reason    String?
+  createdAt DateTime @default(now())
+
+  @@index([startsAt])
+}

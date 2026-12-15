@@ -43,26 +43,34 @@ export function candidateTimes(minutes: number) {
 export const blockedUntil = (startsAt: Date, minutes: number) =>
   new Date(startsAt.getTime() + (minutes + bookingRules.cleaningMinutes) * MINUTE);
 
-/** Booked rooms that clash with the proposed time, per room number. */
-async function dayBookings(date: string) {
-  return db.booking.findMany({
-    where: {
-      status: { not: "CANCELLED" },
-      startsAt: { lt: toInstant(addDays(date, 1), "00:00") },
-      blockedUntil: { gt: toInstant(date, "00:00") },
-    },
-    select: { room: true, startsAt: true, blockedUntil: true },
-  });
+/** Bookings and closures that touch this date. */
+async function dayLoad(date: string) {
+  const from = toInstant(date, "00:00");
+  const to = toInstant(addDays(date, 1), "00:00");
+  const [held, closures] = await Promise.all([
+    db.booking.findMany({
+      where: { status: { not: "CANCELLED" }, startsAt: { lt: to }, blockedUntil: { gt: from } },
+      select: { room: true, startsAt: true, blockedUntil: true },
+    }),
+    db.closure.findMany({
+      where: { startsAt: { lt: to }, endsAt: { gt: from } },
+      select: { room: true, startsAt: true, endsAt: true },
+    }),
+  ]);
+  return { held, closures };
 }
 
-type Held = Awaited<ReturnType<typeof dayBookings>>;
+type Load = Awaited<ReturnType<typeof dayLoad>>;
 
-function freeRooms(held: Held, start: Date, until: Date) {
-  const busy = new Set(
-    held
-      .filter((b) => b.startsAt < until && b.blockedUntil > start)
-      .map((b) => b.room),
-  );
+/** Rooms free for a treatment that runs from start to end (cleaning until `until`). */
+function freeRooms(load: Load, start: Date, end: Date, until: Date) {
+  const shut = load.closures.filter((c) => c.startsAt < end && c.endsAt > start);
+  if (shut.some((c) => c.room === null)) return [];
+
+  const busy = new Set([
+    ...load.held.filter((b) => b.startsAt < until && b.blockedUntil > start).map((b) => b.room),
+    ...shut.map((c) => c.room),
+  ]);
   return Array.from({ length: bookingRules.rooms }, (_, i) => i + 1).filter(
     (room) => !busy.has(room),
   );
@@ -76,13 +84,14 @@ export async function availableTimes(
 ) {
   if (!isBookableDate(date, now)) return [];
   const earliest = now.getTime() + bookingRules.minNoticeHours * HOUR;
-  const held = await dayBookings(date);
+  const load = await dayLoad(date);
 
   return candidateTimes(minutes).filter((time) => {
     const start = toInstant(date, time);
+    const end = new Date(start.getTime() + minutes * MINUTE);
     return (
       start.getTime() >= earliest &&
-      freeRooms(held, start, blockedUntil(start, minutes)).length > 0
+      freeRooms(load, start, end, blockedUntil(start, minutes)).length > 0
     );
   });
 }
@@ -90,5 +99,21 @@ export async function availableTimes(
 /** Rooms free for this exact time, best first. */
 export async function roomsFreeAt(minutes: number, date: string, time: string) {
   const start = toInstant(date, time);
-  return freeRooms(await dayBookings(date), start, blockedUntil(start, minutes));
+  const end = new Date(start.getTime() + minutes * MINUTE);
+  return freeRooms(await dayLoad(date), start, end, blockedUntil(start, minutes));
+}
+
+/** Dates in the booking window when the whole spa is shut for opening hours. */
+export async function closedDates(from: string, to: string) {
+  const closures = await db.closure.findMany({
+    where: { room: null, endsAt: { gt: toInstant(from, "00:00") }, startsAt: { lt: toInstant(addDays(to, 1), "00:00") } },
+    select: { startsAt: true, endsAt: true },
+  });
+  const dates: string[] = [];
+  for (let date = from; date <= to; date = addDays(date, 1)) {
+    const opens = toInstant(date, bookingRules.opens);
+    const closes = toInstant(date, bookingRules.closes);
+    if (closures.some((c) => c.startsAt <= opens && c.endsAt >= closes)) dates.push(date);
+  }
+  return dates;
 }

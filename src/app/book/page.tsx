@@ -9,6 +9,7 @@ import { siteConfig } from "@/config/site";
 import { getCatalogue } from "@/lib/catalogue";
 import { getCurrentUser } from "@/lib/session";
 import { addDays, lagosDate } from "@/lib/time";
+import { closedDates } from "@/lib/availability";
 
 export const metadata: Metadata = {
   title: "Book an Appointment",
@@ -44,12 +45,14 @@ async function Booking() {
   await connection(); // today's date is only known per request
   const [catalogue, user] = await Promise.all([getCatalogue(), getCurrentUser()]);
   const today = lagosDate(new Date());
+  const last = addDays(today, bookingRules.maxAdvanceDays);
 
   return (
     <BookingFlow
       catalogue={catalogue}
       min={today}
-      max={addDays(today, bookingRules.maxAdvanceDays)}
+      max={last}
+      closedDates={await closedDates(today, last)}
       user={user && { name: user.name, email: user.email, phone: user.phone }}
     />
   );

@@ -14,11 +14,13 @@ type Props = {
   min: string;
   max: string;
   value: string;
+  /** Days the spa is shut for a special reason, such as a holiday. */
+  closedDates?: string[];
   onChange: (date: string) => void;
 };
 
 /** A month view where closed and past days cannot be chosen. */
-export function CalendarPicker({ min, max, value, onChange }: Props) {
+export function CalendarPicker({ min, max, value, closedDates = [], onChange }: Props) {
   const start = (value || min).split("-").map(Number);
   const [view, setView] = useState({ year: start[0], month: start[1] - 1 });
 
@@ -79,7 +81,9 @@ export function CalendarPicker({ min, max, value, onChange }: Props) {
         ))}
         {Array.from({ length: days }, (_, i) => {
           const date = iso(view.year, view.month, i + 1);
-          const closed = new Date(`${date}T12:00:00Z`).getUTCDay() === SUNDAY;
+          const closed =
+            new Date(`${date}T12:00:00Z`).getUTCDay() === SUNDAY ||
+            closedDates.includes(date);
           const disabled = closed || date < min || date > max;
           const selected = date === value;
           return (
@@ -106,7 +110,7 @@ export function CalendarPicker({ min, max, value, onChange }: Props) {
           );
         })}
       </div>
-      <p className="mt-4 text-xs text-muted">Closed on Sundays.</p>
+      <p className="mt-4 text-xs text-muted">Closed on Sundays and on the days crossed out.</p>
     </div>
   );
 }

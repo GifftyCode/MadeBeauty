@@ -16,6 +16,7 @@ type Props = {
   /** Earliest and latest bookable date, worked out on the server. */
   min: string;
   max: string;
+  closedDates: string[];
   user: { name: string; email: string; phone: string } | null;
 };
 
@@ -27,7 +28,7 @@ const longDate = (date: string) =>
     new Date(`${date}T12:00:00Z`),
   );
 
-export function BookingFlow({ catalogue, min, max, user }: Props) {
+export function BookingFlow({ catalogue, min, max, closedDates, user }: Props) {
   const params = useSearchParams();
   const all = catalogue.flatMap((category) => category.treatments);
   const requested = params.get("treatment");
@@ -110,6 +111,7 @@ export function BookingFlow({ catalogue, min, max, user }: Props) {
               min={min}
               max={max}
               value={date}
+              closedDates={closedDates}
               onChange={(next) => {
                 setDate(next);
                 setTime("");
