@@ -7,7 +7,7 @@ import { adminEmail, sendMail } from "./mail";
 import { formatDay, formatTime } from "./time";
 import { formatNaira } from "./money";
 
-const esc = (value: string) =>
+export const esc = (value: string) =>
   value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export const manageUrl = (booking: Pick<Booking, "token">) =>
@@ -27,7 +27,7 @@ const when = (b: Booking) =>
   `${formatDay(b.startsAt)}, ${formatTime(b.startsAt)} to ${formatTime(b.endsAt)}`;
 
 /** One brand-coloured email shell, with a heading, rows of details and a button. */
-function layout(opts: {
+export function layout(opts: {
   heading: string;
   intro: string;
   rows: [string, string][];
