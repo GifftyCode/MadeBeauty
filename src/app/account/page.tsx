@@ -7,6 +7,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/session";
+import { formatNaira } from "@/lib/money";
 import { formatDay, formatTime } from "@/lib/time";
 
 export const metadata: Metadata = {
@@ -35,6 +36,11 @@ async function Dashboard() {
     month: "long",
     year: "numeric",
   }).format(user.createdAt);
+  const orders = await db.order.findMany({
+    where: { userId: user.id },
+    orderBy: { createdAt: "desc" },
+    take: 5,
+  });
   const upcoming = await db.booking.findMany({
     where: { userId: user.id, status: "CONFIRMED", startsAt: { gte: new Date() } },
     orderBy: { startsAt: "asc" },
@@ -96,10 +102,25 @@ async function Dashboard() {
         </div>
 
         <div className={card}>
-          <h2 className={title}>Treatments and products</h2>
-          <p className="mt-3 leading-7 text-muted">
-            See what we offer and what would suit you.
-          </p>
+          <h2 className={title}>Orders</h2>
+          {orders.length ? (
+            <ul className="mt-4 divide-y divide-line">
+              {orders.map((order) => (
+                <li key={order.id} className="py-3">
+                  <Link href={`/order/${order.token}`} className="font-semibold text-clay-800">
+                    {order.reference}
+                  </Link>
+                  <p className="text-sm text-muted">
+                    {formatNaira(order.total)} · {order.status.toLowerCase()}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 leading-7 text-muted">
+              You have not placed an order yet.
+            </p>
+          )}
           <div className="mt-6 flex flex-wrap gap-3">
             <ButtonLink href="/services" variant="outline">
               Treatments
