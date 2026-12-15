@@ -47,3 +47,6 @@ next-env.d.ts
 
 # generated database client
 /src/generated/
+
+# development email files
+/.mail-outbox/
