@@ -4,9 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { WhatsAppIcon } from "@/components/ui/Icons";
-import { productCategories, products, type Product } from "@/config/products";
-import { siteConfig } from "@/config/site";
+import { AddToCart } from "@/components/cart/AddToCart";
+import type { Product } from "@/config/products";
 import { cn } from "@/lib/cn";
 import { formatNaira } from "@/lib/money";
 
@@ -22,12 +21,8 @@ const sorts: Record<
 
 const all = "All";
 
-const orderLink = (product: Product) =>
-  `${siteConfig.whatsapp}?text=${encodeURIComponent(
-    `Hello, I would like to order ${product.name} (${product.size}).`,
-  )}`;
-
-export function Catalogue() {
+export function Catalogue({ products }: { products: Product[] }) {
+  const productCategories = [...new Set(products.map((product) => product.category))];
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(all);
   const [sort, setSort] = useState("featured");
@@ -117,7 +112,7 @@ export function Catalogue() {
         ) : (
           <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
             {results.map((product) => (
-              <li key={product.name} className="flex flex-col text-center">
+              <li key={product.slug} className="flex flex-col text-center">
                 <div className="group relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[1.5rem] bg-cream">
                   <Image
                     src={product.image}
@@ -139,18 +134,7 @@ export function Catalogue() {
                 <p className="mt-3 font-semibold text-clay-700">
                   {formatNaira(product.price)}
                 </p>
-                <a
-                  href={orderLink(product)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mx-auto mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-clay-700 px-5 text-xs font-semibold tracking-[0.14em] text-clay-800 uppercase transition-colors hover:bg-clay-700 hover:text-ivory"
-                >
-                  <WhatsAppIcon />
-                  Order
-                  <span className="sr-only">
-                    {product.name} on WhatsApp (opens in a new tab)
-                  </span>
-                </a>
+                <AddToCart slug={product.slug} name={product.name} stock={product.stock} />
               </li>
             ))}
           </ul>

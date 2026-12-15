@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { CartLink } from "@/components/cart/CartLink";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { CloseIcon, MenuIcon, PhoneIcon } from "@/components/ui/Icons";
@@ -86,6 +87,10 @@ export function MobileMenu() {
             >
               My account
             </Link>
+            <CartLink
+              onClick={close}
+              className="block text-center text-sm font-semibold text-champagne"
+            />
             <ul className="space-y-2 text-sm text-blush/80">
               {siteConfig.phones.map((phone) => (
                 <li key={phone.href}>

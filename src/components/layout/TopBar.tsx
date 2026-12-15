@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CartLink } from "@/components/cart/CartLink";
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon } from "@/components/ui/Icons";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
@@ -40,6 +41,7 @@ export function TopBar() {
           <Link href="/account" className="font-semibold hover:text-champagne">
             My account
           </Link>
+          <CartLink className="inline-flex min-h-6 items-center font-semibold hover:text-champagne" />
           <SocialLinks itemClassName="size-7 hover:bg-ivory/15" />
         </div>
       </Container>

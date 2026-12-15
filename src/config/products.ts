@@ -3,6 +3,8 @@
  * range. Descriptions must not make medical claims.
  */
 export type Product = {
+  /** Used in web addresses and the cart. Never changes once published. */
+  slug: string;
   name: string;
   category: string;
   size: string;
@@ -10,7 +12,18 @@ export type Product = {
   summary: string;
   image: string;
   alt: string;
+  /** How many are in stock. The starter amount is a placeholder. */
+  stock: number;
+  featured: boolean;
 };
+
+const slugify = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const STARTER_STOCK = 20;
 
 const p = (
   name: string,
@@ -21,6 +34,7 @@ const p = (
   file: string,
   alt: string,
 ): Product => ({
+  slug: slugify(name),
   name,
   category,
   size,
@@ -28,6 +42,8 @@ const p = (
   summary,
   image: file.startsWith("/") ? file : `/images/products/${file}.jpg`,
   alt,
+  stock: STARTER_STOCK,
+  featured: false,
 });
 
 /** The first four are featured on the homepage. */
@@ -44,8 +60,10 @@ export const products: Product[] = [
   p("Nourishing Body Oil", "Body care", "100 ml", 10000, "A silky oil to seal in moisture after bathing.", "/images/hero/body-oils.jpg", "Amber bottles of body oil on woven fabric"),
 ];
 
-export const productCategories = [
-  ...new Set(products.map((product) => product.category)),
-];
+/** Marks the first four as the homepage favourites. */
+for (const product of products.slice(0, 4)) product.featured = true;
 
-export const featuredProducts = products.slice(0, 4);
+export { slugify as productSlug };
+
+/** Pictures the admin can pick from. New uploads need file storage, added later. */
+export const productImages = [...new Set(products.map((product) => product.image))];

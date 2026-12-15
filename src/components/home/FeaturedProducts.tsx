@@ -4,10 +4,11 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ScriptHeading } from "@/components/ui/ScriptHeading";
-import { featuredProducts } from "@/config/products";
+import { getFeaturedProducts } from "@/lib/products";
 import { formatNaira } from "@/lib/money";
 
-export function FeaturedProducts() {
+export async function FeaturedProducts() {
+  const featuredProducts = await getFeaturedProducts();
   return (
     <section className="bg-white py-20 lg:py-28">
       <Container>
@@ -21,7 +22,7 @@ export function FeaturedProducts() {
 
         <ul className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
           {featuredProducts.map((product, index) => (
-            <li key={product.name}>
+            <li key={product.slug}>
               <Reveal delay={index * 120}>
                 <article className="group relative text-center">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[1.5rem] bg-cream">
