@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 /** Decorative artwork for the hero: waves, brush strokes and leaves. */
 export function Waves() {
   return (
@@ -29,13 +31,15 @@ export function Waves() {
 
 /** Rough-edged paint dabs that sit behind the photograph. */
 export function BrushStrokes() {
+  // Each copy on a page needs its own filter id.
+  const filterId = `brush-${useId()}`;
   return (
     <svg
       viewBox="0 0 600 480"
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 size-full overflow-visible"
     >
-      <filter id="brush" x="-20%" y="-20%" width="140%" height="140%">
+      <filter id={filterId} x="-20%" y="-20%" width="140%" height="140%">
         <feTurbulence
           type="fractalNoise"
           baseFrequency="0.035"
@@ -44,7 +48,7 @@ export function BrushStrokes() {
         />
         <feDisplacementMap in="SourceGraphic" scale="34" />
       </filter>
-      <g filter="url(#brush)" className="fill-clay-500">
+      <g filter={`url(#${filterId})`} className="fill-clay-500">
         <path d="M118 62c40-44 150-52 184-16 26 30-30 40-86 46-60 8-128 16-98-30Z" />
         <path d="M250 418c50-30 190-44 214-8s-50 62-118 60c-72-2-140-26-96-52Z" />
         <path

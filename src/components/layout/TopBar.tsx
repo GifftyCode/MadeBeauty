@@ -14,7 +14,7 @@ export function TopBar() {
         <ul className="flex items-center divide-x divide-ivory/25 [&>li]:flex [&>li]:items-center [&>li]:gap-2 [&>li]:px-4 [&>li:first-child]:pl-0">
           <li>
             <PhoneIcon />
-            <a href={phone.href} className="hover:text-champagne">
+            <a href={phone.href} className="inline-flex min-h-6 items-center hover:text-champagne">
               {phone.label}
             </a>
           </li>
@@ -22,7 +22,7 @@ export function TopBar() {
             <MailIcon />
             <a
               href={`mailto:${siteConfig.email}`}
-              className="hover:text-champagne"
+              className="inline-flex min-h-6 items-center hover:text-champagne"
             >
               {siteConfig.email}
             </a>

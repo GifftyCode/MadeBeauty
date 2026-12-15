@@ -87,7 +87,10 @@ export function SiteFooter() {
               <ul className="space-y-1">
                 {siteConfig.phones.map((phone) => (
                   <li key={phone.href}>
-                    <a href={phone.href} className="hover:text-champagne">
+                    <a
+                      href={phone.href}
+                      className="inline-flex min-h-6 items-center hover:text-champagne"
+                    >
                       {phone.label}
                     </a>
                   </li>
@@ -98,7 +101,7 @@ export function SiteFooter() {
               <MailIcon />
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="break-all hover:text-champagne"
+                className="inline-flex min-h-6 items-center break-all hover:text-champagne"
               >
                 {siteConfig.email}
               </a>
