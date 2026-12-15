@@ -3,8 +3,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ScriptHeading } from "@/components/ui/ScriptHeading";
-import { bookingHref } from "@/config/navigation";
-import { popularTreatments } from "@/config/treatments";
+import { bookTreatmentHref, popularTreatments } from "@/config/treatments";
 import { formatNaira } from "@/lib/money";
 import { Leaves } from "./HeroDecor";
 
@@ -27,7 +26,7 @@ export function PopularTreatments() {
             {popularTreatments.map((treatment) => (
               <li key={treatment.name} className="border-b border-line last:border-0 lg:[&:nth-last-child(2)]:border-0">
                 <Link
-                  href={bookingHref}
+                  href={bookTreatmentHref(treatment.name)}
                   className="group flex min-h-24 items-center justify-between gap-4 py-4"
                 >
                   <span>

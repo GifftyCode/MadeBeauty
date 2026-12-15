@@ -128,3 +128,7 @@ export function findTreatment(slug: string) {
 
 export const treatmentSlugs = () =>
   allTreatments.map((treatment) => treatmentSlug(treatment.name));
+
+/** Opens the booking page with this treatment already chosen. */
+export const bookTreatmentHref = (name: string) =>
+  `/book?treatment=${treatmentSlug(name)}`;

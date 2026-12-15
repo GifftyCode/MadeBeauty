@@ -6,7 +6,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { faqs } from "@/config/faqs";
-import { bookingHref } from "@/config/navigation";
 import { serviceCategories } from "@/config/services";
 import { siteConfig } from "@/config/site";
 import { categoryGuides, treatmentDetails } from "@/config/treatment-details";
@@ -14,6 +13,7 @@ import {
   findTreatment,
   treatmentHref,
   treatmentSlugs,
+  bookTreatmentHref,
 } from "@/config/treatments";
 import { formatNaira } from "@/lib/money";
 
@@ -164,7 +164,7 @@ export default async function TreatmentPage({
               ))}
             </dl>
             <div className="mt-6 grid gap-3">
-              <ButtonLink href={bookingHref} variant="light">
+              <ButtonLink href={bookTreatmentHref(treatment.name)} variant="light">
                 Book now
               </ButtonLink>
               <ButtonLink href={enquiry} target="_blank" rel="noreferrer">
