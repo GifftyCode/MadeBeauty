@@ -1,6 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { sendVerificationEmail } from "@/lib/auth-emails";
+import { createAuthToken } from "@/lib/auth-tokens";
 import { db } from "@/lib/db";
 import { hashPassword, verifyPassword } from "@/lib/password";
 import { createSession, destroySession } from "@/lib/session";
@@ -65,6 +68,8 @@ export async function register(
       select: { id: true },
     });
     await createSession(user.id);
+    const token = await createAuthToken(user.id, "VERIFY_EMAIL");
+    after(() => sendVerificationEmail({ name, email }, token));
   } catch (error) {
     // Two sign-ups with one email at the same moment.
     if ((error as { code?: string }).code === "P2002") return taken;

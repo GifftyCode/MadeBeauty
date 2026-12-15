@@ -53,6 +53,7 @@ export const getCurrentUser = cache(async () => {
           phone: true,
           role: true,
           marketingConsent: true,
+          emailVerifiedAt: true,
           createdAt: true,
         },
       },

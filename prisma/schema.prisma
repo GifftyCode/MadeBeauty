@@ -29,6 +29,8 @@ model User {
   sessions           Session[]
   bookings           Booking[]
   orders             Order[]
+  emailVerifiedAt    DateTime?
+  authTokens         AuthToken[]
 }
 
 model Session {
@@ -209,4 +211,23 @@ model OrderItem {
   quantity  Int
 
   @@index([orderId])
+}
+
+enum TokenType {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}
+
+/// One-time links sent by email. Only a hash is stored, like sessions.
+model AuthToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      TokenType
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, type])
 }

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { login } from "@/app/actions/auth";
 import { Button } from "@/components/ui/Button";
-import { siteConfig } from "@/config/site";
 import { Field } from "./Field";
 
 export function LoginForm() {
@@ -34,11 +33,9 @@ export function LoginForm() {
         {pending ? "Signing in" : "Sign in"}
       </Button>
       <p className="text-sm text-muted">
-        Forgot your password?{" "}
-        <a href={siteConfig.whatsapp} className="font-semibold text-clay-800">
-          Message us
-        </a>{" "}
-        and we will help.
+        <Link href="/forgot-password" className="font-semibold text-clay-800">
+          Forgot your password?
+        </Link>
       </p>
       <p className="text-sm text-muted">
         New here?{" "}
