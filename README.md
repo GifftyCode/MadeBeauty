@@ -51,3 +51,9 @@ Treatments, durations and prices are managed at `/admin/treatments`. If the trea
 Guests book on `/book`. Opening hours, the number of rooms and the other rules are in `src/config/booking.ts`. The database refuses two bookings in one room at overlapping times.
 
 Confirmation and admin emails go through the SMTP account in `SMTP_URL` (any provider). Set `MAIL_FROM` and `ADMIN_NOTIFY_EMAIL` too. Without `SMTP_URL`, emails are saved in `.mail-outbox/` for development and are not sent.
+
+## Shop and Paystack
+
+Customers fill a cart (kept in their browser), check out as a guest or signed in, and choose pickup or delivery. Orders are paid on collection or delivery for now. Delivery fee and area are in `src/config/shop.ts`. Products, stock and orders are managed under `/admin`.
+
+To add Paystack: put the keys in `.env` as `PAYSTACK_SECRET_KEY` and `PAYSTACK_PUBLIC_KEY` (use test keys first), then add a Paystack option in `src/components/cart/CheckoutForm.tsx`, start the payment in `src/app/actions/shop.ts`, and confirm it in a webhook route that checks Paystack's signature and sets the order's `paymentStatus` to `PAID`. The `Order` table already has `paymentMethod` (including `PAYSTACK`) and `paymentStatus` for this. Never mark an order paid from the browser.
