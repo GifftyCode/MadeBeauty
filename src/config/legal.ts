@@ -22,7 +22,8 @@ export const privacyPolicy: LegalDocument = {
     {
       heading: "What this website collects",
       text: [
-        "You can browse this website without creating an account. It does not currently save what you type into its forms. The contact form passes your message to your own WhatsApp or email app, and the newsletter box does not store your address.",
+        "You can browse this website without creating an account. The contact form passes your message to your own WhatsApp or email app, and the newsletter box does not store your address.",
+        "If you create an account, we store your name, email address, phone number, your choice about offers, and when you accepted our terms. Your password is stored only in a scrambled form that we cannot read.",
         "Our hosting provider may keep basic technical records, such as IP address and browser type, to keep the site secure and working.",
       ],
     },
@@ -99,8 +100,9 @@ export const cookiePolicy: LegalDocument = {
     {
       heading: "Cookies we use",
       text: [
+        "When you sign in, we set one cookie that keeps you signed in for up to seven days. It is needed for your account to work and is removed when you sign out.",
         "This website does not currently set advertising or analytics cookies.",
-        "If we add features that need cookies, such as customer accounts, a shopping cart or visitor statistics, we will update this page and ask for your consent where it is required.",
+        "If we add features that need cookies, such as a shopping cart or visitor statistics, we will update this page and ask for your consent where it is required.",
       ],
     },
     {

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
@@ -78,6 +79,13 @@ export function MobileMenu() {
             >
               Book an appointment
             </ButtonLink>
+            <Link
+              href="/account"
+              onClick={close}
+              className="block text-center text-sm font-semibold text-champagne"
+            >
+              My account
+            </Link>
             <ul className="space-y-2 text-sm text-blush/80">
               {siteConfig.phones.map((phone) => (
                 <li key={phone.href}>

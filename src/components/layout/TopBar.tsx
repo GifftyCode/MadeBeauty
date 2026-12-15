@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon } from "@/components/ui/Icons";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
@@ -36,6 +37,9 @@ export function TopBar() {
             <PinIcon />
             {siteConfig.address}
           </p>
+          <Link href="/account" className="font-semibold hover:text-champagne">
+            My account
+          </Link>
           <SocialLinks itemClassName="size-7 hover:bg-ivory/15" />
         </div>
       </Container>
