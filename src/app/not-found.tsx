@@ -10,8 +10,8 @@ export default function NotFound() {
     <Container className="py-28 text-center">
       <SectionHeading
         eyebrow="Page not found"
-        title="This page is still being prepared"
-        description="The page you are looking for is not available yet. Let us take you somewhere calm."
+        title="We could not find that page"
+        description="The page may have moved, or the address may be mistyped. Let us take you somewhere calm."
       />
       <ButtonLink href="/" className="mt-10">
         Back to home

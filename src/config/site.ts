@@ -16,7 +16,7 @@ export const siteConfig = {
   whatsapp: "https://wa.me/2348085675797",
   email: "hello@madebeautyspa.com", // PLACEHOLDER
   address: "Lagos, Nigeria", // PLACEHOLDER
-  hours: "Mon – Sat, 9:00 AM – 7:00 PM", // PLACEHOLDER
+  hours: "Mon – Sat, 10:00 AM – 6:00 PM", // Confirmed by the client; Saturday and Sunday still to confirm
   /** Set SITE_URL to the real domain when the site is deployed. */
   url: process.env.SITE_URL ?? "http://localhost:3000",
   /** Search engines are kept out until SITE_LIVE is "true". */
