@@ -27,6 +27,7 @@ model User {
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
   sessions           Session[]
+  bookings           Booking[]
 }
 
 model Session {
@@ -58,5 +59,47 @@ model Treatment {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
+  bookings   Booking[]
+
   @@index([categoryId, sortOrder])
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model Booking {
+  id            String        @id @default(cuid())
+  /// Short code the guest can quote, for example MB-7K3Q9X.
+  reference     String        @unique
+  /// Secret in the guest's email link. Anyone with it can view or cancel.
+  token         String        @unique
+  treatmentId   String
+  treatment     Treatment     @relation(fields: [treatmentId], references: [id])
+  /// Copied at booking time, so later edits to the treatment do not change it.
+  treatmentName String
+  minutes       Int
+  price         Int
+  startsAt      DateTime
+  endsAt        DateTime
+  /// End plus the cleaning gap. The room is not free until then.
+  blockedUntil  DateTime
+  room          Int
+  status        BookingStatus @default(CONFIRMED)
+  name          String
+  email         String
+  phone         String
+  notes         String?
+  userId        String?
+  user          User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  cancelledAt   DateTime?
+  cancelledBy   String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([startsAt])
+  @@index([userId])
+  @@index([email])
 }
