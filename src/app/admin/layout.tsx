@@ -16,6 +16,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           <Link href="/admin" className="hover:text-clay-700">
             Overview
           </Link>
+          <Link href="/admin/bookings" className="hover:text-clay-700">
+            Bookings
+          </Link>
           <Link href="/admin/treatments" className="hover:text-clay-700">
             Treatments
           </Link>

@@ -23,6 +23,7 @@ export const privacyPolicy: LegalDocument = {
       heading: "What this website collects",
       text: [
         "You can browse this website without creating an account. The contact form passes your message to your own WhatsApp or email app, and the newsletter box does not store your address.",
+        "When you book an appointment, we store your name, email address, phone number, the treatment and time you chose, and any note you add. We use them to run your appointment and email you a confirmation and calendar invitation. We also email these details to our team.",
         "If you create an account, we store your name, email address, phone number, your choice about offers, and when you accepted our terms. Your password is stored only in a scrambled form that we cannot read.",
         "Our hosting provider may keep basic technical records, such as IP address and browser type, to keep the site secure and working.",
       ],

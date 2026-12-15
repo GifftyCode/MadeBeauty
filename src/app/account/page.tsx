@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "@/app/actions/auth";
 import { PasswordForm, ProfileForm } from "@/components/auth/AccountForms";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { siteConfig } from "@/config/site";
+import { db } from "@/lib/db";
 import { requireUser } from "@/lib/session";
+import { formatDay, formatTime } from "@/lib/time";
 
 export const metadata: Metadata = {
   title: "My Account",
@@ -33,9 +35,11 @@ async function Dashboard() {
     month: "long",
     year: "numeric",
   }).format(user.createdAt);
-  const bookingMessage = encodeURIComponent(
-    `Hello, my name is ${user.name}. I would like to book an appointment.`,
-  );
+  const upcoming = await db.booking.findMany({
+    where: { userId: user.id, status: "CONFIRMED", startsAt: { gte: new Date() } },
+    orderBy: { startsAt: "asc" },
+    take: 5,
+  });
 
   return (
     <>
@@ -65,15 +69,29 @@ async function Dashboard() {
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <div className={card}>
           <h2 className={title}>Appointments</h2>
-          <p className="mt-3 leading-7 text-muted">
-            Online booking is coming soon. For now, message us and we will
-            arrange your visit.
-          </p>
-          <ButtonLink
-            href={`${siteConfig.whatsapp}?text=${bookingMessage}`}
-            className="mt-6"
-          >
-            Book on WhatsApp
+          {upcoming.length ? (
+            <ul className="mt-4 divide-y divide-line">
+              {upcoming.map((booking) => (
+                <li key={booking.id} className="py-3">
+                  <Link
+                    href={`/booking/${booking.token}`}
+                    className="font-semibold text-clay-800"
+                  >
+                    {booking.treatmentName}
+                  </Link>
+                  <p className="text-sm text-muted">
+                    {formatDay(booking.startsAt)}, {formatTime(booking.startsAt)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 leading-7 text-muted">
+              You have no upcoming appointments.
+            </p>
+          )}
+          <ButtonLink href="/book" className="mt-6">
+            Book an appointment
           </ButtonLink>
         </div>
 

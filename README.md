@@ -45,3 +45,9 @@ For deployment, set `DATABASE_URL` to the hosted database and run `npx prisma mi
 3. Sign in and open `/admin`.
 
 Treatments, durations and prices are managed at `/admin/treatments`. If the treatments table is empty, the site shows the starter list from `src/config/treatments.ts`.
+
+## Booking and email
+
+Guests book on `/book`. Opening hours, the number of rooms and the other rules are in `src/config/booking.ts`. The database refuses two bookings in one room at overlapping times.
+
+Confirmation and admin emails go through the SMTP account in `SMTP_URL` (any provider). Set `MAIL_FROM` and `ADMIN_NOTIFY_EMAIL` too. Without `SMTP_URL`, emails are saved in `.mail-outbox/` for development and are not sent.
