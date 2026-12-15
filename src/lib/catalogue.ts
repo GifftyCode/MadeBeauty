@@ -72,3 +72,28 @@ export async function findTreatment(slug: string) {
     if (treatment) return { category, treatment };
   }
 }
+
+/**
+ * Fills an empty treatments table with the starter list, so booking works
+ * from the first visit. Does nothing once any treatment exists.
+ */
+export async function seedStarterTreatments() {
+  if ((await db.treatment.count()) > 0) return 0;
+  const all = treatmentCategories.flatMap((category) =>
+    category.treatments.map((treatment) => ({
+      ...treatment,
+      categoryId: category.id,
+    })),
+  );
+  await db.treatment.createMany({
+    data: all.map((treatment, index) => ({ ...treatment, sortOrder: index + 1 })),
+    skipDuplicates: true,
+  });
+  return all.length;
+}
+
+/** A bookable treatment, seeding the starter list first if none exist yet. */
+export async function findBookableTreatment(slug: string) {
+  const find = () => db.treatment.findFirst({ where: { slug, active: true } });
+  return (await find()) ?? ((await seedStarterTreatments()) ? find() : null);
+}

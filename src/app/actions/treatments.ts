@@ -2,9 +2,9 @@
 
 import { updateTag } from "next/cache";
 import { serviceCategories } from "@/config/services";
-import { treatmentCategories, treatmentSlug } from "@/config/treatments";
+import { treatmentSlug } from "@/config/treatments";
 import { requireAdmin } from "@/lib/admin";
-import { CATALOGUE_TAG } from "@/lib/catalogue";
+import { CATALOGUE_TAG, seedStarterTreatments } from "@/lib/catalogue";
 import { db } from "@/lib/db";
 import { text, type FormState } from "@/lib/validation";
 
@@ -96,20 +96,10 @@ export async function saveTreatment(
 /** Puts the starter list into an empty database. */
 export async function loadStarterTreatments(): Promise<FormState> {
   await requireAdmin();
-  if ((await db.treatment.count()) > 0) {
-    return { message: "Treatments are already loaded." };
-  }
-  const all = treatmentCategories.flatMap((category) =>
-    category.treatments.map((treatment) => ({
-      ...treatment,
-      categoryId: category.id,
-    })),
-  );
-  await db.treatment.createMany({
-    data: all.map((treatment, index) => ({ ...treatment, sortOrder: index + 1 })),
-  });
+  const count = await seedStarterTreatments();
+  if (!count) return { message: "Treatments are already loaded." };
   updateTag(CATALOGUE_TAG);
-  return { success: true, message: `${all.length} treatments loaded.` };
+  return { success: true, message: `${count} treatments loaded.` };
 }
 
 /** Reads one CSV line, allowing "quoted, values". */

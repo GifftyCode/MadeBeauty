@@ -3,7 +3,7 @@ export const faqs = [
   {
     question: "How do I book an appointment?",
     answer:
-      "Call us or send a WhatsApp message with the treatment you would like and a time that suits you. Online booking is on the way.",
+      "Book online: choose your treatment, a day and a time, and you get a confirmation email with a calendar invitation straight away. You can also call us.",
   },
   {
     question: "Do I need a consultation first?",
