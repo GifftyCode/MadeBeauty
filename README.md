@@ -27,3 +27,13 @@ Open http://localhost:3000
 - `SITE_LIVE`: set to `true` only when real content is in place. Until then search engines are told to stay out.
 
 Both are read at build time.
+
+## Database
+
+PostgreSQL holds customer accounts. For local work, with Docker running:
+
+1. Copy `.env.example` to `.env` and set a password.
+2. `npm run db:up` starts PostgreSQL on port 5434.
+3. `npm run db:migrate` creates the tables.
+
+For deployment, set `DATABASE_URL` to the hosted database and run `npx prisma migrate deploy`.
