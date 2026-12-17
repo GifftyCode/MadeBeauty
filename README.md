@@ -61,3 +61,7 @@ To add Paystack: put the keys in `.env` as `PAYSTACK_SECRET_KEY` and `PAYSTACK_P
 ## Free hosting for the demo
 
 Everything here runs on free tiers: a free Next.js host (for example Vercel's free plan), a free PostgreSQL such as Neon (it supports the booking overlap protection), and a free SMTP plan for email (for example Brevo or Resend). Set `DATABASE_URL`, `SMTP_URL`, `MAIL_FROM`, `ADMIN_NOTIFY_EMAIL`, `SITE_URL` and run `npx prisma migrate deploy` once. Keep `SITE_LIVE` unset so search engines stay away until the client approves. Free tiers sleep or limit usage, so move to paid hosting before launch.
+
+## Blog
+
+Articles are written and published under `/admin/blog`. Until the first article is saved there, the website shows the starter articles from `src/config/posts.ts`. Uploaded photos are resized in the browser and stored in PostgreSQL (the `Media` table), so they need no file storage and survive on free hosts. If the site grows to hundreds of photos, move them to an image service.

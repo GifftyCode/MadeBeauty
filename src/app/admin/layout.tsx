@@ -12,7 +12,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <nav aria-label="Admin" className="border-b border-line bg-white">
-        <Container className="flex gap-6 py-3 text-sm font-semibold text-espresso-900">
+        <Container className="flex flex-wrap gap-x-6 gap-y-2 py-3 text-sm font-semibold text-espresso-900">
           <Link href="/admin" className="hover:text-clay-700">
             Overview
           </Link>
@@ -24,6 +24,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           </Link>
           <Link href="/admin/products" className="hover:text-clay-700">
             Products
+          </Link>
+          <Link href="/admin/blog" className="hover:text-clay-700">
+            Blog
           </Link>
           <Link href="/admin/closures" className="hover:text-clay-700">
             Closures
