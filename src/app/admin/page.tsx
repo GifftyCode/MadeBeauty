@@ -13,7 +13,8 @@ export default function AdminPage() {
 
 async function Overview() {
   const admin = await requireAdmin();
-  const [openOrders, lowStock, upcoming, active, hidden, customers] = await Promise.all([
+  const [waitingReviews, openOrders, lowStock, upcoming, active, hidden, customers] = await Promise.all([
+    db.review.count({ where: { status: "PENDING", canPublish: true } }),
     db.order.count({ where: { status: { in: ["NEW", "PROCESSING", "READY"] } } }),
     db.product.count({ where: { active: true, stock: { lte: 5 } } }),
     db.booking.count({ where: { status: "CONFIRMED", startsAt: { gte: new Date() } } }),
@@ -22,6 +23,7 @@ async function Overview() {
     db.user.count({ where: { role: "CUSTOMER" } }),
   ]);
   const stats = [
+    { label: "Reviews waiting for you", value: waitingReviews },
     { label: "Open orders", value: openOrders },
     { label: "Products low or sold out", value: lowStock },
     { label: "Upcoming bookings", value: upcoming },
