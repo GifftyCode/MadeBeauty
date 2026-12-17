@@ -1,12 +1,14 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState, useRef, useState, type FormEvent } from "react";
 import {
   importTreatments,
   loadStarterTreatments,
   saveTreatment,
 } from "@/app/actions/treatments";
 import { Button } from "@/components/ui/Button";
+import type { FormState } from "@/lib/validation";
+import { PhotoField } from "./PhotoField";
 import { serviceCategories } from "@/config/services";
 
 const input =
@@ -18,6 +20,8 @@ type Row = {
   name: string;
   categoryId: string;
   summary: string;
+  image: string | null;
+  alt: string | null;
   minutes: number;
   price: number;
   active: boolean;
@@ -26,11 +30,29 @@ type Row = {
 
 /** Edits one treatment, or adds a new one when `treatment` is left out. */
 export function TreatmentForm({ treatment }: { treatment?: Row }) {
-  const [state, action, pending] = useActionState(saveTreatment, {});
+  const form = useRef<HTMLFormElement>(null);
+  const [image, setImage] = useState(treatment?.image ?? "");
+  const [state, action, pending] = useActionState(async (previous: FormState, data: FormData) => {
+    const result = await saveTreatment(previous, data);
+    // A new entry clears once it is added, so it is not added twice.
+    if (result.success && !treatment) {
+      form.current?.reset();
+      setImage("");
+    }
+    return result;
+  }, {});
   const fresh = !treatment;
+  const [uploading, setUploading] = useState(false);
+
+  // Submitted by hand, so a failed check does not clear the form and its photo.
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    startTransition(() => action(data));
+  }
 
   return (
-    <form action={action} className="grid gap-3 sm:grid-cols-6">
+    <form ref={form} onSubmit={submit} className="grid gap-3 sm:grid-cols-6">
       {treatment && <input type="hidden" name="id" value={treatment.id} />}
       <label className={`${label} sm:col-span-3`}>
         Name
@@ -90,6 +112,23 @@ export function TreatmentForm({ treatment }: { treatment?: Row }) {
         />
       </label>
 
+      <div className="sm:col-span-6">
+        <PhotoField
+          value={image}
+          onChange={setImage}
+          onBusy={setUploading}
+          emptyText="Using the category photo"
+          removable
+          hint="Only use a photo that shows a client if they have agreed in writing."
+        />
+      </div>
+      {image && (
+        <label className={`${label} sm:col-span-6`}>
+          Describe the photo
+          <input name="alt" maxLength={160} placeholder="For example: Therapist applying a face mask" defaultValue={treatment?.alt ?? ""} className={input} />
+        </label>
+      )}
+
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-6">
         <label className="flex items-center gap-2 text-sm text-espresso-700">
           <input
@@ -109,7 +148,7 @@ export function TreatmentForm({ treatment }: { treatment?: Row }) {
           />
           Feature on the homepage
         </label>
-        <Button type="submit" disabled={pending} className="ml-auto">
+        <Button type="submit" disabled={pending || uploading} className="ml-auto">
           {pending ? "Saving" : fresh ? "Add treatment" : "Save"}
         </Button>
       </div>

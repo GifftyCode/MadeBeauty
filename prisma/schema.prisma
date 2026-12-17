@@ -52,6 +52,9 @@ model Treatment {
   /// One of the category ids in src/config/services.ts.
   categoryId String
   summary    String
+  /// Photo of this treatment. When empty, the category's picture is shown.
+  image      String?
+  alt        String?
   minutes    Int
   /// Naira.
   price      Int

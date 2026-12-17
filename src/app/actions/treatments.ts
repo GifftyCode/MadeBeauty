@@ -1,6 +1,6 @@
 "use server";
 
-import { updateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { serviceCategories } from "@/config/services";
 import { treatmentSlug } from "@/config/treatments";
 import { requireAdmin } from "@/lib/admin";
@@ -9,6 +9,17 @@ import { db } from "@/lib/db";
 import { text, type FormState } from "@/lib/validation";
 
 const categoryIds = serviceCategories.map((category) => category.id);
+
+/**
+ * Makes a change show on the very next visit. The pages are expired as well as
+ * the data, otherwise a prebuilt treatment page is served once more as it was.
+ */
+function refreshTreatments() {
+  updateTag(CATALOGUE_TAG);
+  revalidatePath("/");
+  revalidatePath("/services");
+  revalidatePath("/services/[slug]", "page");
+}
 
 type Fields = {
   name: string;
@@ -63,6 +74,9 @@ export async function saveTreatment(
     minutes: Number(text(data, "minutes")),
     price: Number(text(data, "price").replace(/[,\s₦]/g, "")),
   };
+  const image = text(data, "image");
+  if (image && !/^\/media\/[a-z0-9]+$/.test(image)) return { message: "Please upload the photo again." };
+  const photo = { image: image || null, alt: (image && text(data, "alt").slice(0, 160)) || null };
   const flags = {
     active: data.get("active") === "on",
     popular: data.get("popular") === "on",
@@ -73,11 +87,12 @@ export async function saveTreatment(
 
   try {
     if (id) {
-      await db.treatment.update({ where: { id }, data: { ...fields, ...flags } });
+      await db.treatment.update({ where: { id }, data: { ...fields, ...photo, ...flags } });
     } else {
       await db.treatment.create({
         data: {
           ...fields,
+          ...photo,
           ...flags,
           slug: await freeSlug(fields.name),
           sortOrder: await nextOrder(),
@@ -89,7 +104,7 @@ export async function saveTreatment(
     return { message: "That could not be saved. Please try again." };
   }
 
-  updateTag(CATALOGUE_TAG);
+  refreshTreatments();
   return { success: true, message: id ? "Saved." : "Treatment added." };
 }
 
@@ -98,7 +113,7 @@ export async function loadStarterTreatments(): Promise<FormState> {
   await requireAdmin();
   const count = await seedStarterTreatments();
   if (!count) return { message: "Treatments are already loaded." };
-  updateTag(CATALOGUE_TAG);
+  refreshTreatments();
   return { success: true, message: `${count} treatments loaded.` };
 }
 
@@ -201,7 +216,7 @@ export async function importTreatments(
     }
   }
 
-  updateTag(CATALOGUE_TAG);
+  refreshTreatments();
   const shown = skipped.slice(0, 5).join(" ");
   const more = skipped.length > 5 ? ` and ${skipped.length - 5} more.` : "";
   return {

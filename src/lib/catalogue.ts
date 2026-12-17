@@ -40,6 +40,8 @@ export async function getCatalogue(): Promise<CatalogueCategory[]> {
             name: row.name,
             popular: row.popular,
             summary: row.summary,
+            image: row.image,
+            alt: row.alt,
             minutes: row.minutes,
             price: row.price,
           })),

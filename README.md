@@ -69,3 +69,7 @@ Articles are written and published under `/admin/blog`. Until the first article 
 ## Reviews
 
 Marking an appointment completed under `/admin/bookings` emails the guest a link to leave a review (once). Reviews are approved under `/admin/reviews` and the six most recently approved show on the homepage. While there are none, the homepage shows labelled sample reviews, but only when `SITE_LIVE` is not `true`. With `SITE_LIVE=true` and no approved reviews, the section is hidden.
+
+## Product and treatment photos
+
+Photos are uploaded from `/admin/products` and `/admin/treatments`, and are resized and stored the same way as blog photos. A treatment without a photo shows its category's picture.

@@ -146,6 +146,17 @@ function Directory({
                   key={treatment.slug}
                   className="flex flex-col rounded-3xl border border-line bg-white p-6 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-soft"
                 >
+                  {treatment.image && (
+                    <div className="relative -mx-2 -mt-2 mb-5 aspect-[4/3] overflow-hidden rounded-2xl">
+                      <Image
+                        src={treatment.image}
+                        alt={treatment.alt || treatment.name}
+                        fill
+                        sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 50vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
                   <h3 className="text-2xl font-semibold text-espresso-900">
                     <Link
                       href={treatmentHref(treatment.slug)}

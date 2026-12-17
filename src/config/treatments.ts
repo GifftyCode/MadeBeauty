@@ -11,6 +11,9 @@ export type Treatment = {
   summary: string;
   minutes: number;
   price: number;
+  /** A photo of this treatment, when the spa has uploaded one. */
+  image?: string | null;
+  alt?: string | null;
 };
 
 type Category = {

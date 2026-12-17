@@ -88,8 +88,8 @@ export default async function TreatmentPage({
         lead=""
         accent={treatment.name}
         text={treatment.summary}
-        image={info.image}
-        alt={info.alt}
+        image={treatment.image || info.image}
+        alt={treatment.image ? treatment.alt || treatment.name : info.alt}
       />
 
       <section className="bg-white py-16 lg:py-24">
