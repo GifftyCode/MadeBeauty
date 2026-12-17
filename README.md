@@ -65,3 +65,7 @@ Everything here runs on free tiers: a free Next.js host (for example Vercel's fr
 ## Blog
 
 Articles are written and published under `/admin/blog`. Until the first article is saved there, the website shows the starter articles from `src/config/posts.ts`. Uploaded photos are resized in the browser and stored in PostgreSQL (the `Media` table), so they need no file storage and survive on free hosts. If the site grows to hundreds of photos, move them to an image service.
+
+## Reviews
+
+Marking an appointment completed under `/admin/bookings` emails the guest a link to leave a review (once). Reviews are approved under `/admin/reviews` and the six most recently approved show on the homepage. While there are none, the homepage shows labelled sample reviews, but only when `SITE_LIVE` is not `true`. With `SITE_LIVE=true` and no approved reviews, the section is hidden.

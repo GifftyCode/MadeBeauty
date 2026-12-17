@@ -48,6 +48,9 @@ export async function exportPersonalData(userId: string) {
         phone: true,
         notes: true,
         createdAt: true,
+        review: {
+          select: { rating: true, text: true, displayName: true, canPublish: true, showTreatment: true, createdAt: true },
+        },
       },
     }),
     db.order.findMany({

@@ -25,6 +25,7 @@ export const privacyPolicy: LegalDocument = {
         "You can browse this website without creating an account. The contact form passes your message to your own WhatsApp or email app, and the newsletter box does not store your address.",
         "When you book an appointment, we store your name, email address, phone number, the treatment and time you chose, and any note you add. We use them to run your appointment and email you a confirmation and calendar invitation. We also email these details to our team.",
         "When you order from the shop, we store your name, contact details, delivery address if you choose delivery, and what you ordered, to prepare and deliver it and keep our records.",
+        "After a visit we may email you to ask for a review. If you leave one, we store your rating, your words and the name you give. We show it on this website only if you allow it, and name your treatment only if you allow that too. You can ask us to remove it at any time.",
         "If you create an account, we store your name, email address, phone number, your choice about offers, and when you accepted our terms. Your password is stored only in a scrambled form that we cannot read.",
         "Our hosting provider may keep basic technical records, such as IP address and browser type, to keep the site secure and working.",
       ],

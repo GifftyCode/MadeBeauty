@@ -1,7 +1,7 @@
 "use server";
 
 import { randomBytes } from "node:crypto";
-import { updateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { siteConfig } from "@/config/site";
@@ -13,6 +13,7 @@ import { sendMail } from "@/lib/mail";
 import { sendOrderCancelled } from "@/lib/order-emails";
 import { verifyPassword } from "@/lib/password";
 import { PRODUCTS_TAG } from "@/lib/products";
+import { REVIEWS_TAG } from "@/lib/reviews";
 import { destroySession, requireUser } from "@/lib/session";
 import type { FormState } from "@/lib/validation";
 
@@ -72,6 +73,8 @@ export async function deleteAccount(
 
     // Remove personal details from every record, and retire the emailed links.
     const bookings = await tx.booking.findMany({ where: owned, select: { id: true } });
+    // A review is the person's own words and name, so it goes entirely.
+    await tx.review.deleteMany({ where: { bookingId: { in: bookings.map(({ id }) => id) } } });
     for (const { id } of bookings) {
       await tx.booking.update({
         where: { id },
@@ -113,6 +116,8 @@ export async function deleteAccount(
   });
 
   updateTag(PRODUCTS_TAG);
+  updateTag(REVIEWS_TAG);
+  revalidatePath("/");
   const { name, email } = user;
   after(async () => {
     for (const booking of result.futureBookings) await sendCancellation({ ...booking, status: "CANCELLED" }, "customer");
