@@ -73,3 +73,9 @@ Marking an appointment completed under `/admin/bookings` emails the guest a link
 ## Product and treatment photos
 
 Photos are uploaded from `/admin/products` and `/admin/treatments`, and are resized and stored the same way as blog photos. A treatment without a photo shows its category's picture.
+
+## Newsletter and before-and-after gallery
+
+Newsletter signups are stored in PostgreSQL and listed under `/admin/subscribers`, with a CSV download that includes each person's unsubscribe link. Sending campaigns is done in an email tool; the site only sends the welcome email.
+
+Before-and-after photos are added under `/admin/gallery` and are private until published. They are served from `/gallery/[id]/[side]`, which checks that the pair is published (or that the viewer is an admin). Do not serve them through `/media`, which is public.

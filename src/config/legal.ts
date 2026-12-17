@@ -22,7 +22,8 @@ export const privacyPolicy: LegalDocument = {
     {
       heading: "What this website collects",
       text: [
-        "You can browse this website without creating an account. The contact form passes your message to your own WhatsApp or email app, and the newsletter box does not store your address.",
+        "You can browse this website without creating an account. The contact form passes your message to your own WhatsApp or email app.",
+        "If you join our newsletter, we store your email address and the date you joined, to send you skin tips, news and offers. Every newsletter has an unsubscribe link, and unsubscribing deletes your address from the list.",
         "When you book an appointment, we store your name, email address, phone number, the treatment and time you chose, and any note you add. We use them to run your appointment and email you a confirmation and calendar invitation. We also email these details to our team.",
         "When you order from the shop, we store your name, contact details, delivery address if you choose delivery, and what you ordered, to prepare and deliver it and keep our records.",
         "After a visit we may email you to ask for a review. If you leave one, we store your rating, your words and the name you give. We show it on this website only if you allow it, and name your treatment only if you allow that too. You can ask us to remove it at any time.",
@@ -105,7 +106,13 @@ export const cookiePolicy: LegalDocument = {
       text: [
         "When you sign in, we set one cookie that keeps you signed in for up to seven days. It is needed for your account to work and is removed when you sign out.",
         "This website does not currently set advertising or analytics cookies.",
-        "If we add features that need cookies, such as a shopping cart or visitor statistics, we will update this page and ask for your consent where it is required.",
+        "If we add features that need other cookies, such as visitor statistics, we will update this page and ask for your consent where it is required.",
+      ],
+    },
+    {
+      heading: "Your shopping cart",
+      text: [
+        "When you add a product to your cart, your browser remembers the products and quantities so they are still there when you come back. This uses your browser's local storage and not a cookie. It contains no name or contact details, and it is emptied when you place your order. You can also clear it by removing the items or clearing this site's data in your browser.",
       ],
     },
     {
