@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { cancelBooking } from "@/app/actions/booking";
+import { ReviewForm } from "@/components/booking/ReviewForm";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { bookingRules } from "@/config/booking";
@@ -47,7 +48,10 @@ async function Details({
   await connection(); // cancellation depends on the current time
   const { token } = await params;
   const fresh = (await searchParams).new === "1";
-  const booking = await db.booking.findUnique({ where: { token } });
+  const booking = await db.booking.findUnique({
+    where: { token },
+    include: { review: { select: { id: true } } },
+  });
   if (!booking) notFound();
 
   const cancelled = booking.status === "CANCELLED";
@@ -125,6 +129,18 @@ async function Details({
           </a>
           .
         </p>
+      )}
+      {booking.status === "COMPLETED" && (
+        <div id="review" className="mt-10 scroll-mt-28 border-t border-line pt-8">
+          <h2 className="mb-5 font-display text-3xl font-semibold text-espresso-900">
+            {booking.review ? "Thank you for your review" : "Tell us how it went"}
+          </h2>
+          {booking.review ? (
+            <p className="text-muted">We have it, and we read every one.</p>
+          ) : (
+            <ReviewForm token={token} suggestedName={booking.name.split(" ")[0]} />
+          )}
+        </div>
       )}
       {cancelled && (
         <div className="mt-8">

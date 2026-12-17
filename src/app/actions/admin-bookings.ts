@@ -5,6 +5,7 @@ import { after } from "next/server";
 import { requireAdmin } from "@/lib/admin";
 import { sendCancellation } from "@/lib/booking-emails";
 import { db } from "@/lib/db";
+import { sendReviewInvite } from "@/lib/review-emails";
 import { text } from "@/lib/validation";
 
 export async function adminCancelBooking(data: FormData) {
@@ -22,9 +23,11 @@ export async function adminCancelBooking(data: FormData) {
 
 export async function adminCompleteBooking(data: FormData) {
   await requireAdmin();
-  await db.booking.updateMany({
+  // Only returns a row on the change to completed, so the guest is asked once.
+  const completed = await db.booking.updateManyAndReturn({
     where: { id: text(data, "id"), status: "CONFIRMED", startsAt: { lt: new Date() } },
     data: { status: "COMPLETED" },
   });
+  if (completed.length) after(() => sendReviewInvite(completed[0]));
   revalidatePath("/admin/bookings");
 }

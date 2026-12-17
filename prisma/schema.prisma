@@ -99,6 +99,7 @@ model Booking {
   user          User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
   cancelledAt   DateTime?
   cancelledBy   String?
+  review        Review?
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
 
@@ -275,4 +276,30 @@ model Media {
   mime      String
   data      Bytes
   createdAt DateTime @default(now())
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  HIDDEN
+}
+
+/// What a guest said about a completed visit. One per booking. It appears on
+/// the website only if the guest allowed it and an administrator approved it.
+model Review {
+  id            String       @id @default(cuid())
+  bookingId     String       @unique
+  booking       Booking      @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  rating        Int
+  text          String
+  displayName   String
+  /// The guest agreed that this may be shown on the website.
+  canPublish    Boolean
+  /// The guest agreed that the treatment may be named next to it.
+  showTreatment Boolean      @default(false)
+  status        ReviewStatus @default(PENDING)
+  createdAt     DateTime     @default(now())
+  approvedAt    DateTime?
+
+  @@index([status, approvedAt])
 }
