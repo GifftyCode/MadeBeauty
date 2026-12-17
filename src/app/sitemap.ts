@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 import { allNavLinks, legalLinks } from "@/config/navigation";
-import { posts } from "@/config/posts";
 import { siteConfig } from "@/config/site";
 import { treatmentHref } from "@/config/treatments";
 import { getTreatmentSlugs } from "@/lib/catalogue";
+import { getPosts } from "@/lib/posts";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const slugs = await getTreatmentSlugs();
+  const [slugs, posts] = await Promise.all([getTreatmentSlugs(), getPosts()]);
   const paths = [
     ...allNavLinks.map((link) => link.href),
     ...slugs.map(treatmentHref),

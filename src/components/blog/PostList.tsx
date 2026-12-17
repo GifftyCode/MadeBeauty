@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { postCategories, posts } from "@/config/posts";
+import type { PostSummary } from "@/config/posts";
 import { cn } from "@/lib/cn";
 import { PostCard } from "./PostCard";
 
 const all = "All";
 
-export function PostList() {
+export function PostList({ posts }: { posts: PostSummary[] }) {
+  const postCategories = [...new Set(posts.map((post) => post.category))];
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(all);
 

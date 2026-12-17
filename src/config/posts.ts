@@ -155,7 +155,24 @@ export const posts: Post[] = [
   },
 ];
 
-export const postCategories = [...new Set(posts.map((post) => post.category))];
+/** Pictures that come with the site and can be used on articles. */
+export const sitePictures = [
+  "/images/blog/skincare.jpg",
+  "/images/hero/facial.jpg",
+  "/images/hero/massage.jpg",
+  "/images/hero/hot-stone.jpg",
+  "/images/hero/body-oils.jpg",
+  "/images/hero/skincare.jpg",
+  "/images/hero/spa-robe.jpg",
+  "/images/about/face-mask.jpg",
+  "/images/about/candle.jpg",
+  "/images/about/towels.jpg",
+  "/images/about/preparing.jpg",
+  "/images/about/welcome.jpg",
+];
+
+/** What an article card needs. Keeps full article text out of the browser bundle. */
+export type PostSummary = Omit<Post, "sections"> & { minutes: number };
 
 export const readingMinutes = (post: Post) =>
   Math.max(
@@ -167,3 +184,8 @@ export const readingMinutes = (post: Post) =>
         .split(/\s+/).length / 200,
     ),
   );
+
+export const summarise = ({ sections, ...post }: Post): PostSummary => ({
+  ...post,
+  minutes: readingMinutes({ ...post, sections }),
+});

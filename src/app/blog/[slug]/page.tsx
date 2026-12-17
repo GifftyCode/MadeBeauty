@@ -1,89 +1,49 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ArticleView } from "@/components/blog/ArticleView";
 import { PostCard } from "@/components/blog/PostCard";
-import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { PageHero } from "@/components/ui/PageHero";
 import { ScriptHeading } from "@/components/ui/ScriptHeading";
-import { bookingHref } from "@/config/navigation";
-import { posts, readingMinutes } from "@/config/posts";
+import { summarise } from "@/config/posts";
+import { findPost, getPosts } from "@/lib/posts";
 
-// Every article is built in advance; this keeps a true 404 for unknown ones.
+// Published articles are built in advance; this keeps a true 404 for unknown ones.
 export const instant = false;
 
-export function generateStaticParams() {
-  return posts.map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  const posts = await getPosts();
+  // The build needs at least one address, even when nothing is published.
+  return posts.length ? posts.map((post) => ({ slug: post.slug })) : [{ slug: "example" }];
 }
-
-const find = (slug: string) => posts.find((post) => post.slug === slug);
 
 export async function generateMetadata({
   params,
 }: PageProps<"/blog/[slug]">): Promise<Metadata> {
-  const post = find((await params).slug);
+  const post = await findPost((await params).slug);
   if (!post) return { title: "Article not found" };
   return { title: post.title, description: post.excerpt };
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
-  const post = find((await params).slug);
+  const post = await findPost((await params).slug);
   if (!post) notFound();
 
   // Same category first, then the rest.
-  const related = posts
+  const related = (await getPosts())
     .filter((item) => item.slug !== post.slug)
     .toSorted(
       (a, b) =>
         Number(b.category === post.category) -
         Number(a.category === post.category),
     )
-    .slice(0, 3);
+    .slice(0, 3)
+    .map(summarise);
 
   return (
     <>
-      <PageHero
-        crumb={post.category}
-        parent={{ label: "Blog", href: "/blog" }}
-        lead=""
-        accent={post.category}
-        text={`${readingMinutes(post)} min read · MadeBeauty team`}
-        image={post.image}
-        alt={post.alt}
-        as="h2"
-      />
+      <ArticleView post={post} />
 
-      <article className="bg-white py-16 lg:py-24">
-        <Container className="max-w-3xl">
-          <h1 className="text-4xl font-semibold text-balance text-espresso-900 sm:text-5xl">
-            {post.title}
-          </h1>
-          <p className="mt-5 text-xl leading-9 text-espresso-700">
-            {post.excerpt}
-          </p>
-
-          {post.sections.map((section) => (
-            <section key={section.heading} className="mt-10">
-              <h2 className="text-3xl font-semibold text-espresso-900">
-                {section.heading}
-              </h2>
-              {section.text.map((paragraph) => (
-                <p key={paragraph} className="mt-4 text-lg leading-9 text-muted">
-                  {paragraph}
-                </p>
-              ))}
-            </section>
-          ))}
-
-          <p className="mt-12 rounded-3xl bg-cream p-6 text-sm leading-7 text-muted">
-            This article is general information, not medical advice. For a
-            concern of your own, please speak to a qualified professional.
-          </p>
-          <ButtonLink href={bookingHref} className="mt-8">
-            Book a consultation
-          </ButtonLink>
-        </Container>
-      </article>
-
+      {related.length > 0 && (
       <section className="bg-cream py-16 lg:py-24">
         <Container>
           <ScriptHeading lead="Keep" accent="Reading" className="text-center" />
@@ -96,6 +56,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           </ul>
         </Container>
       </section>
+      )}
     </>
   );
 }

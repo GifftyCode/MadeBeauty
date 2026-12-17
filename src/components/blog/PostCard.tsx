@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { readingMinutes, type Post } from "@/config/posts";
+import type { PostSummary } from "@/config/posts";
 import { cn } from "@/lib/cn";
 
-type PostCardProps = { post: Post; featured?: boolean };
+type PostCardProps = { post: PostSummary; featured?: boolean };
 
 export function PostCard({ post, featured = false }: PostCardProps) {
   return (
@@ -29,7 +29,7 @@ export function PostCard({ post, featured = false }: PostCardProps) {
       <div className={featured ? "" : "mt-5"}>
         <p className="text-xs tracking-[0.18em] text-clay-700 uppercase">
           {featured && "Featured · "}
-          {post.category} · {readingMinutes(post)} min read
+          {post.category} · {post.minutes} min read
         </p>
         <h2
           className={cn(
