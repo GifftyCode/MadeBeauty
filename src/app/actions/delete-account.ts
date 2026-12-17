@@ -104,6 +104,8 @@ export async function deleteAccount(
       });
     }
 
+    if (user.emailVerifiedAt) await tx.subscriber.deleteMany({ where: { email: user.email } });
+
     await tx.user.delete({ where: { id: user.id } });
     await tx.dataRequest.create({
       data: {

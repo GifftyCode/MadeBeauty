@@ -32,6 +32,10 @@ export async function exportPersonalData(userId: string) {
     },
   });
 
+  const newsletter = user.emailVerifiedAt
+    ? await db.subscriber.findUnique({ where: { email: user.email }, select: { email: true, createdAt: true } })
+    : null;
+
   const [bookings, orders] = await Promise.all([
     db.booking.findMany({
       where: ownedBy(user),
@@ -77,5 +81,5 @@ export async function exportPersonalData(userId: string) {
 
   const { id: _id, ...account } = user;
   void _id;
-  return { exportedAt: new Date().toISOString(), account, bookings, orders };
+  return { exportedAt: new Date().toISOString(), account, newsletter, bookings, orders };
 }
