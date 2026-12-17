@@ -231,3 +231,20 @@ model AuthToken {
 
   @@index([userId, type])
 }
+
+enum DataRequestType {
+  EXPORT
+  DELETION
+}
+
+/// A record that a data request happened. It holds no personal details, only
+/// a short code so the team can match it to a conversation if asked.
+model DataRequest {
+  id        String          @id @default(cuid())
+  type      DataRequestType
+  ref       String
+  details   String?
+  createdAt DateTime        @default(now())
+
+  @@index([createdAt])
+}
