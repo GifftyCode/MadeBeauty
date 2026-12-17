@@ -1,10 +1,14 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { ScriptHeading } from "@/components/ui/ScriptHeading";
-import { results } from "@/config/proof";
+import { galleryPhoto, getPublishedGallery } from "@/lib/gallery";
 import { CompareSlider } from "./CompareSlider";
 
-export function Results() {
+export async function Results() {
+  const results = await getPublishedGallery();
+  // Nothing is shown until the spa publishes real, consented photos.
+  if (!results.length) return null;
+
   return (
     <section className="bg-white py-20 lg:py-28">
       <Container>
@@ -16,11 +20,15 @@ export function Results() {
           </p>
         </Reveal>
 
-        <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 flex flex-wrap justify-center gap-8">
           {results.map((result, index) => (
-            <li key={result.treatment}>
-              <Reveal delay={index * 120}>
-                <CompareSlider {...result} />
+            <li key={result.id} className="w-full sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)]">
+              <Reveal delay={(index % 3) * 120}>
+                <CompareSlider
+                  treatment={result.treatment}
+                  before={galleryPhoto(result.id, "before")}
+                  after={galleryPhoto(result.id, "after")}
+                />
                 <h3 className="mt-5 text-center text-2xl font-semibold text-espresso-900">
                   {result.treatment}
                 </h3>

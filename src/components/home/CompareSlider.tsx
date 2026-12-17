@@ -6,8 +6,8 @@ import { cn } from "@/lib/cn";
 
 type CompareSliderProps = {
   treatment: string;
-  before?: string;
-  after?: string;
+  before: string;
+  after: string;
 };
 
 function Side({
@@ -17,21 +17,20 @@ function Side({
   className,
 }: {
   label: "Before" | "After";
-  src?: string;
+  src: string;
   treatment: string;
   className: string;
 }) {
   return (
     <div className={cn("absolute inset-0", className)}>
-      {src && (
-        <Image
-          src={src}
-          alt={`${treatment}: ${label.toLowerCase()}`}
-          fill
-          sizes="(min-width: 64rem) 24rem, 100vw"
-          className="object-cover"
-        />
-      )}
+      {/* Unoptimised, so no resized copy outlives a photo that is hidden or deleted. */}
+      <Image
+        src={src}
+        alt={`${treatment}: ${label.toLowerCase()}`}
+        fill
+        unoptimized
+        className="object-cover"
+      />
       <span
         className={cn(
           "absolute top-4 bg-white/90 px-3 py-1 text-xs font-semibold tracking-[0.14em] text-espresso-900 uppercase",
@@ -40,16 +39,6 @@ function Side({
       >
         {label}
       </span>
-      {!src && (
-        <span
-          className={cn(
-            "absolute bottom-6 w-1/2 px-3 text-center text-sm leading-6 text-espresso-700",
-            label === "Before" ? "left-0" : "right-0",
-          )}
-        >
-          Client photo to come
-        </span>
-      )}
     </div>
   );
 }

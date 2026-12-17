@@ -1,6 +1,6 @@
 /**
- * SAMPLES ONLY. Never publish these as real. Replace each review with one a
- * client actually gave, and add photos only with that client's written consent.
+ * SAMPLES ONLY. Never publish these as real. They show the layout until the
+ * first real review is approved, and never appear once the site is live.
  */
 export const sampleReviews = [
   {
@@ -18,13 +18,4 @@ export const sampleReviews = [
     quote:
       "Every step was explained, it was comfortable, and they were honest about what to expect.",
   },
-];
-
-type Result = { treatment: string; before?: string; after?: string };
-
-/** Add `before` and `after` image paths once consented photos arrive. */
-export const results: Result[] = [
-  { treatment: "Acne care" },
-  { treatment: "Stretch mark treatment" },
-  { treatment: "Teeth whitening" },
 ];
