@@ -1,8 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState, useRef, useState, type FormEvent } from "react";
 import { loadStarterProducts, saveProduct } from "@/app/actions/admin-shop";
 import { Button } from "@/components/ui/Button";
+import type { FormState } from "@/lib/validation";
+import { PhotoField } from "./PhotoField";
 
 const input =
   "mt-1 min-h-11 w-full rounded-xl border border-clay-300 bg-white px-3 text-sm text-espresso-900";
@@ -26,11 +28,30 @@ type Props = { product?: Row; images: string[]; categories: string[] };
 
 /** Edits one product, or adds a new one when `product` is left out. */
 export function ProductForm({ product, images, categories }: Props) {
-  const [state, action, pending] = useActionState(saveProduct, {});
+  const form = useRef<HTMLFormElement>(null);
+  const [image, setImage] = useState(product?.image ?? "");
+  const [state, action, pending] = useActionState(async (previous: FormState, data: FormData) => {
+    const result = await saveProduct(previous, data);
+    // A new entry clears once it is added, so it is not added twice.
+    if (result.success && !product) {
+      form.current?.reset();
+      setImage("");
+    }
+    return result;
+  }, {});
   const listId = `categories-${product?.id ?? "new"}`;
+  const [uploading, setUploading] = useState(false);
+
+  // Submitted by hand, so a failed check does not clear the form and its photo.
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    startTransition(() => action(data));
+  }
 
   return (
-    <form action={action} className="grid gap-3 sm:grid-cols-6">
+    <form ref={form} onSubmit={submit} className="grid gap-3 sm:grid-cols-6">
       {product && <input type="hidden" name="id" value={product.id} />}
       <label className={`${label} sm:col-span-3`}>
         Name
@@ -57,19 +78,9 @@ export function ProductForm({ product, images, categories }: Props) {
         In stock
         <input name="stock" type="number" min={0} required defaultValue={product?.stock ?? 0} className={input} />
       </label>
-      <label className={`${label} sm:col-span-2`}>
-        Picture
-        <select name="image" required defaultValue={product?.image ?? ""} className={input}>
-          <option value="" disabled>
-            Choose
-          </option>
-          {images.map((image) => (
-            <option key={image} value={image}>
-              {image.split("/").pop()}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="sm:col-span-6">
+        <PhotoField value={image} onChange={setImage} onBusy={setUploading} emptyText="No photo yet" choices={images} />
+      </div>
       <label className={`${label} sm:col-span-6`}>
         Short summary
         <input name="summary" required maxLength={200} defaultValue={product?.summary} className={input} />
@@ -87,7 +98,7 @@ export function ProductForm({ product, images, categories }: Props) {
           <input type="checkbox" name="featured" defaultChecked={product?.featured} className="size-4 accent-clay-700" />
           Feature on the homepage
         </label>
-        <Button type="submit" disabled={pending} className="ml-auto">
+        <Button type="submit" disabled={pending || uploading} className="ml-auto">
           {pending ? "Saving" : product ? "Save" : "Add product"}
         </Button>
       </div>

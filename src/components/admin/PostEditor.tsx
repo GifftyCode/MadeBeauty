@@ -6,30 +6,12 @@ import { deletePost, loadStarterPosts, savePost, uploadPicture } from "@/app/act
 import { Button } from "@/components/ui/Button";
 import { sitePictures } from "@/config/posts";
 import { cn } from "@/lib/cn";
+import { shrink } from "@/lib/shrink-picture";
 
 const input =
   "mt-2 min-h-11 w-full rounded-xl border border-clay-300 bg-white px-4 text-base font-normal text-espresso-900";
 const label = "block text-sm font-semibold text-espresso-900";
 const hint = "mt-1 block text-xs font-normal text-muted";
-
-/** Shrinks a photo in the browser, so a 6 MB phone picture becomes a few hundred KB. */
-async function shrink(file: File) {
-  const bitmap = await createImageBitmap(file);
-  for (const [side, quality] of [[1600, 0.82], [1400, 0.72], [1100, 0.65], [800, 0.6]]) {
-    const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bitmap.width * scale);
-    canvas.height = Math.round(bitmap.height * scale);
-    const context = canvas.getContext("2d");
-    if (!context) break;
-    context.fillStyle = "#fff";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/jpeg", quality));
-    if (blob && blob.size < 880 * 1024) return blob;
-  }
-  throw new Error("Could not shrink the picture");
-}
 
 type Fields = {
   title: string;

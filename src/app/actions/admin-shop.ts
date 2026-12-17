@@ -28,7 +28,7 @@ export async function saveProduct(_state: FormState, data: FormData): Promise<Fo
   if (!fields.category || fields.category.length > 40) return { message: "Enter a category, for example Serums." };
   if (!fields.size || fields.size.length > 30) return { message: "Enter the size, for example 50 ml." };
   if (fields.summary.length < 5 || fields.summary.length > 200) return { message: "Write a short summary of 5 to 200 characters." };
-  if (!productImages.includes(fields.image)) return { message: "Choose a picture." };
+  if (!productImages.includes(fields.image) && !/^\/media\/[a-z0-9]+$/.test(fields.image)) return { message: "Upload a photo or choose a picture." };
   if (!Number.isInteger(fields.price) || fields.price < 0 || fields.price > 10_000_000) return { message: "Enter the price in naira, as a whole number." };
   if (!Number.isInteger(fields.stock) || fields.stock < 0 || fields.stock > 100_000) return { message: "Stock must be a whole number, 0 or more." };
   fields.alt = fields.alt.slice(0, 120) || fields.name;
