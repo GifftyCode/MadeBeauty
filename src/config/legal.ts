@@ -51,7 +51,7 @@ export const privacyPolicy: LegalDocument = {
     {
       heading: "Your rights",
       text: [
-        `Under the Nigeria Data Protection Act 2023 you may ask to see, correct or delete your personal information, or object to how it is used. ${contact} You may also complain to the Nigeria Data Protection Commission.`,
+        `Under the Nigeria Data Protection Act 2023 you may ask to see, correct or delete your personal information, or object to how it is used. If you have an account you can download your data and delete your account yourself from your account page. Past appointments and orders are kept for our accounts, with your name and contact details removed. For anything else, ${contact} You may also complain to the Nigeria Data Protection Commission.`,
       ],
     },
   ],

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "@/app/actions/auth";
 import { PasswordForm, ProfileForm } from "@/components/auth/AccountForms";
+import { DeleteAccountForm } from "@/components/auth/DataRightsForms";
 import { VerifyBanner } from "@/components/auth/RecoveryForms";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -138,6 +139,29 @@ async function Dashboard() {
           <h2 className={`${title} mb-6`}>Password</h2>
           <PasswordForm />
         </div>
+
+        <div className={card}>
+          <h2 className={title}>Your data</h2>
+          <p className="mt-3 mb-6 leading-7 text-muted">
+            Download everything we hold about you: your details, appointments
+            and orders.
+          </p>
+          <ButtonLink href="/account/export" prefetch={false} variant="outline" download>
+            Download my data
+          </ButtonLink>
+        </div>
+
+        {user.role !== "ADMIN" && (
+          <div className={card}>
+            <h2 className={title}>Delete my account</h2>
+            <p className="mt-3 mb-6 leading-7 text-muted">
+              This removes your account and your personal details from our
+              records. Upcoming appointments and open orders are cancelled.
+              Past records are kept without your name or contact details.
+            </p>
+            <DeleteAccountForm />
+          </div>
+        )}
       </div>
     </>
   );

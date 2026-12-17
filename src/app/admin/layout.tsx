@@ -28,6 +28,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           <Link href="/admin/closures" className="hover:text-clay-700">
             Closures
           </Link>
+          <Link href="/admin/privacy" className="hover:text-clay-700">
+            Privacy log
+          </Link>
           <Link href="/admin/treatments" className="hover:text-clay-700">
             Treatments
           </Link>
